@@ -1,7 +1,6 @@
 /* ============ Utilidades ============ */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const linkWA = (msg) => `https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(msg)}`;
 const abrirWA = (msg, tipo = "whatsapp", item = "") => {
@@ -314,12 +313,13 @@ async function api(caminho, opcoes = {}) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
-const urlFoto = (caminho) => `${SUPABASE.url}/storage/v1/object/public/anuncios/${caminho.split("/").map(encodeURIComponent).join("/")}`;
+// fotos de exemplo ficam no próprio site (img/...); as enviadas pelo painel ficam no Storage
+const urlFoto = (caminho) => /^(https?:|img[/])/.test(caminho) ? caminho : `${SUPABASE.url}/storage/v1/object/public/anuncios/${caminho.split("/").map(encodeURIComponent).join("/")}`;
 const separar = (t) => String(t || "").split(",").map((x) => x.trim()).filter(Boolean);
 // anúncio do banco → mesmo formato dos exemplos de dados.js
 const doBanco = (a) => ({
   id: a.id, marca: a.marca, modelo: a.modelo, tipo: a.tipo, condicao: a.condicao, origem: a.origem,
-  ano: a.ano, preco: a.preco != null ? Number(a.preco) : null, cidade: a.cidade,
+  ano: a.ano, cidade: a.cidade,   // preço nunca vem do banco: na vitrine é sempre "Sob consulta"
   especialidades: separar(a.especialidades), transdutores: separar(a.transdutores),
   garantia: a.origem === "cliente" ? (a.quer_vistoria ? "Vistoria P&B solicitada pelo anunciante" : "Vistoria P&B disponível") : "Consulte",
   descricao: a.descricao || "", fotos: (a.fotos || []).map(urlFoto),
@@ -337,7 +337,7 @@ function midiaAparelho(a, lazy = true) {
 function cartaoAparelho(a) {
   const tags = [
     `<span class="tag ${a.condicao === "novo" ? "tag-novo" : ""}">${a.condicao === "novo" ? "Novo" : "Usado"}</span>`,
-    a.origem === "cliente" ? `<span class="tag tag-cli">Anúncio de cliente</span>` : "",
+    a.origem === "cliente" ? `<span class="tag tag-cli">Anúncio de clínica</span>` : "",
     `<span class="tag">${a.tipo === "portatil" ? "Portátil" : "Fixo"}</span>`,
   ].join("");
   return `<li class="cartao ap">
@@ -347,7 +347,7 @@ function cartaoAparelho(a) {
       <h3>${esc(a.modelo)}</h3>
       <p class="ap-esp">${a.especialidades.map(esc).join(" · ")}</p>
       <div class="ap-rodape">
-        <p class="preco">${a.preco ? brl(a.preco) : "Sob consulta"}<small>${a.origem === "cliente" ? "valor do anunciante" : "nota fiscal e garantia"}</small></p>
+        <p class="preco">Sob consulta<small>${a.origem === "cliente" ? "anúncio de clínica" : "nota fiscal e garantia"}</small></p>
         <button class="btn btn-sec" type="button" data-ver="${a.id}">Ver detalhes</button>
       </div>
     </div>
@@ -389,14 +389,14 @@ async function iniciarVitrine() {
       ? `<div class="galeria">${a.fotos.map((u, i) => `<button type="button" data-foto="${esc(u)}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
     const linha = (rot, val) => (val ? `<dt>${rot}</dt><dd>${val}</dd>` : "");
     $("#dlgApConteudo").innerHTML = `
-      <header class="dlg-cab"><div><p class="ap-marca">${esc(a.marca)} · ${a.condicao === "novo" ? "Novo" : "Usado"}${a.origem === "cliente" ? " · Anúncio de cliente" : ""}</p>
+      <header class="dlg-cab"><div><p class="ap-marca">${esc(a.marca)} · ${a.condicao === "novo" ? "Novo" : "Usado"}${a.origem === "cliente" ? " · Anúncio de clínica" : ""}</p>
       <h2 id="dlgApTitulo">${esc(a.modelo)}</h2></div><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></header>
       <div class="dlg-img">${midiaAparelho(a, false)}</div>
       ${galeria}
       ${a.credito ? `<p class="mini">Foto ilustrativa: ${esc(a.credito)}</p>` : ""}
       ${a.descricao ? `<p>${esc(a.descricao)}</p>` : ""}
       <dl class="ficha">
-        ${linha("Preço", a.preco ? brl(a.preco) : "Sob consulta")}
+        ${linha("Preço", "Sob consulta — fale conosco pelo WhatsApp")}
         ${linha("Ano", a.ano)}
         ${linha("Tipo", a.tipo === "portatil" ? "Portátil" : "Fixo (carrinho)")}
         ${linha("Cidade", a.cidade && esc(a.cidade))}
@@ -405,7 +405,7 @@ async function iniciarVitrine() {
         ${linha("Garantia", a.garantia && esc(a.garantia))}
       </dl>
       <div class="dlg-acoes">
-        <a class="btn btn-pri" data-tipo="compra de aparelho" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Tenho interesse no ${ref}. Ainda está disponível?`)}">Tenho interesse</a>
+        <a class="btn btn-pri" data-tipo="compra de aparelho" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Tenho interesse no ${ref}. Ainda está disponível? Qual o valor?`)}">Tenho interesse</a>
         ${a.origem === "cliente" ? `<a class="btn btn-sec" data-tipo="vistoria" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Quero agendar uma vistoria técnica do ${ref} antes de comprar.`)}">Pedir vistoria técnica</a>` : ""}
       </div>`;
     dlg.showModal();
@@ -422,7 +422,7 @@ async function iniciarVitrine() {
   if (temBanco) {
     lista.innerHTML = `<li class="vazio">Carregando aparelhos…</li>`;
     try {
-      aparelhos = (await api("anuncios?select=*&status=eq.aprovado&order=origem.asc,criado_em.desc")).map(doBanco);
+      aparelhos = (await api("vitrine?select=*&order=origem.asc,criado_em.desc")).map(doBanco);
     } catch { erroBanco = true; }
   }
   [...new Set(aparelhos.map((a) => a.marca))].sort().forEach((m) => selMarca.add(new Option(m, m)));

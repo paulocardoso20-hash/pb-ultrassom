@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <meta name="robots" content="noindex">
   <title>Área restrita — P&amp;B Ultrassom</title>
   <link rel="icon" href="img/favicon.png">
@@ -46,9 +46,9 @@
         <p class="sobre">Área restrita</p>
         <h1>Entre na sua conta</h1>
         <ul class="pn-lista">
-          <li><b>Clientes:</b> anuncie seu aparelho com fotos e acompanhe a aprovação.</li>
-          <li><b>Técnicos:</b> atualize o andamento das ordens de serviço.</li>
-          <li><b>Administração:</b> confira tudo em um só lugar.</li>
+          <li><b>Clínicas:</b> anuncie aparelhos novos e usados, peça laudos e acompanhe suas ordens de serviço.</li>
+          <li><b>Técnicos:</b> atualize o andamento das ordens de serviço e dos laudos.</li>
+          <li><b>Administração:</b> confira e aprove tudo em um só lugar.</li>
         </ul>
       </div>
       <div class="cartao pn-cartao">
@@ -59,27 +59,42 @@
 
         <form class="form-pn" id="formEntrar" role="tabpanel" aria-labelledby="tabEntrar" novalidate>
           <div class="campo"><label for="en-email">E-mail</label><input id="en-email" name="email" type="email" required autocomplete="username"><p class="erro">Informe seu e-mail.</p></div>
-          <div class="campo"><label for="en-senha">Senha</label><div class="senha-box"><input id="en-senha" name="senha" type="password" required autocomplete="current-password"><button class="olho" type="button" data-olho="en-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><p class="erro">Informe a senha.</p></div>
+          <div class="campo"><label for="en-senha">Senha</label><div class="senha-box"><input id="en-senha" name="senha" type="password" required autocomplete="current-password"></div><p class="erro">Informe a senha.</p></div>
           <p class="pn-msg" aria-live="polite"></p>
           <button class="btn btn-pri btn-cheio" type="submit">Entrar</button>
           <button class="pn-link" type="button" id="esqueci">Esqueci minha senha</button>
         </form>
 
         <form class="form-pn" id="formCriar" role="tabpanel" aria-labelledby="tabCriar" hidden novalidate>
-          <div class="campo"><label for="cr-nome">Nome completo</label><input id="cr-nome" name="nome" required autocomplete="name"><p class="erro">Informe seu nome.</p></div>
-          <div class="campo"><label for="cr-tel">WhatsApp</label><input id="cr-tel" name="telefone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(51) 99999-9999" pattern="\(\d{2}\) \d{4,5}-\d{4}"><p class="erro">Informe o telefone com DDD.</p></div>
-          <div class="campo"><label for="cr-email">E-mail</label><input id="cr-email" name="email" type="email" required autocomplete="email"><p class="erro">Informe um e-mail válido.</p></div>
-          <div class="campo"><label for="cr-senha">Senha</label><div class="senha-box"><input id="cr-senha" name="senha" type="password" required minlength="8" autocomplete="new-password"><button class="olho" type="button" data-olho="cr-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><p class="erro">A senha precisa de pelo menos 8 caracteres.</p></div>
-          <div class="campo"><label for="cr-senha2">Confirmar senha</label><div class="senha-box"><input id="cr-senha2" name="senha2" type="password" required minlength="8" autocomplete="new-password"><button class="olho" type="button" data-olho="cr-senha2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><p class="erro">As senhas não são iguais.</p></div>
+          <fieldset class="pn-tipo">
+            <legend>Tipo de conta</legend>
+            <label class="pn-opcao"><input type="radio" name="tipo" value="clinica" checked> <span><b>Clínica / consultório</b><small>Anunciar aparelhos, pedir laudos, ver OS</small></span></label>
+            <label class="pn-opcao"><input type="radio" name="tipo" value="tecnico"> <span><b>Técnico da P&amp;B</b><small>Liberado pelo administrador</small></span></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Seus dados</legend>
+            <div class="campo"><label for="cr-nome">Nome do responsável</label><input id="cr-nome" name="nome" required autocomplete="name"><p class="erro">Informe seu nome.</p></div>
+            <div class="campo"><label for="cr-cel">Celular (WhatsApp)</label><input id="cr-cel" name="celular" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(51) 99999-9999" pattern="\(\d{2}\) \d{5}-\d{4}"><p class="erro">Celular com DDD, ex.: (51) 99999-9999.</p></div>
+            <div class="campo"><label for="cr-email">E-mail pessoal (será seu login)</label><input id="cr-email" name="email" type="email" required autocomplete="email"><p class="erro">Informe um e-mail válido.</p></div>
+          </fieldset>
+
+          <div id="crClinica"></div>
+
+          <fieldset>
+            <legend>Senha</legend>
+            <div class="campo"><label for="cr-senha">Senha</label><div class="senha-box"><input id="cr-senha" name="senha" type="password" required minlength="8" autocomplete="new-password"></div><p class="erro">A senha precisa de pelo menos 8 caracteres.</p></div>
+            <div class="campo"><label for="cr-senha2">Confirmar senha</label><div class="senha-box"><input id="cr-senha2" name="senha2" type="password" required minlength="8" autocomplete="new-password"></div><p class="erro">As senhas não são iguais.</p></div>
+          </fieldset>
           <p class="pn-msg" aria-live="polite"></p>
           <button class="btn btn-pri btn-cheio" type="submit">Criar conta</button>
-          <p class="mini">Toda conta nova entra como cliente. Técnicos: crie sua conta e peça ao administrador para liberar o acesso às ordens de serviço.</p>
+          <p class="mini">CPF/CNPJ, endereço, e-mails e telefones ficam guardados com sigilo: só a administração da P&amp;B vê.</p>
         </form>
 
         <form class="form-pn" id="formNovaSenha" hidden novalidate>
           <h2>Criar nova senha</h2>
-          <div class="campo"><label for="ns-senha">Nova senha</label><div class="senha-box"><input id="ns-senha" name="senha" type="password" required minlength="8" autocomplete="new-password"><button class="olho" type="button" data-olho="ns-senha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><p class="erro">Pelo menos 8 caracteres.</p></div>
-          <div class="campo"><label for="ns-senha2">Confirmar nova senha</label><div class="senha-box"><input id="ns-senha2" name="senha2" type="password" required minlength="8" autocomplete="new-password"><button class="olho" type="button" data-olho="ns-senha2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button></div><p class="erro">As senhas não são iguais.</p></div>
+          <div class="campo"><label for="ns-senha">Nova senha</label><div class="senha-box"><input id="ns-senha" name="senha" type="password" required minlength="8" autocomplete="new-password"></div><p class="erro">Pelo menos 8 caracteres.</p></div>
+          <div class="campo"><label for="ns-senha2">Confirmar nova senha</label><div class="senha-box"><input id="ns-senha2" name="senha2" type="password" required minlength="8" autocomplete="new-password"></div><p class="erro">As senhas não são iguais.</p></div>
           <p class="pn-msg" aria-live="polite"></p>
           <button class="btn btn-pri btn-cheio" type="submit">Salvar nova senha</button>
         </form>
@@ -89,21 +104,26 @@
     <!-- Sistema -->
     <section id="telaApp" hidden>
       <nav class="pn-abas" aria-label="Seções">
-        <button type="button" data-aba="os" data-para="equipe">Ordens de serviço</button>
-        <button type="button" data-aba="anuncios" data-para="admin">Anúncios</button>
-        <button type="button" data-aba="meus" data-para="cliente">Meus anúncios</button>
-        <button type="button" data-aba="usuarios" data-para="admin">Usuários</button>
+        <button type="button" data-aba="os">Ordens de serviço</button>
+        <button type="button" data-aba="minhasos">Minhas OS e laudos</button>
+        <button type="button" data-aba="anuncios">Anúncios</button>
+        <button type="button" data-aba="meus">Meus anúncios</button>
+        <button type="button" data-aba="cadastro">Meu cadastro</button>
+        <button type="button" data-aba="usuarios">Usuários</button>
       </nav>
 
-      <!-- Ordens de serviço -->
+      <p class="pn-alerta" id="avisoCadastro" hidden>Complete o cadastro da clínica (aba “Meu cadastro”) para anunciar aparelhos e pedir laudos.</p>
+
+      <!-- Ordens de serviço (ADM e técnicos) -->
       <div class="pn-aba" id="aba-os" hidden>
         <div class="pn-resumo" id="osResumo"></div>
         <div class="pn-barra">
           <input type="search" id="osBusca" placeholder="Buscar nº, cliente, aparelho ou série" aria-label="Buscar ordem de serviço">
-          <select id="osFiltro" aria-label="Filtrar por etapa">
+          <select id="osFiltro" aria-label="Filtrar">
             <option value="abertas">Em aberto</option>
             <option value="atrasadas">Atrasadas</option>
-            <option value="prontas">Prontas para entrega</option>
+            <option value="laudos">Laudos</option>
+            <option value="prontas">Prontas</option>
             <option value="todas">Todas</option>
           </select>
           <button class="btn btn-pri" type="button" id="novaOS">+ Nova OS</button>
@@ -111,7 +131,16 @@
         <ul class="pn-lista-os" id="listaOS"></ul>
       </div>
 
-      <!-- Anúncios (admin) -->
+      <!-- Minhas OS e laudos (clínica) -->
+      <div class="pn-aba" id="aba-minhasos" hidden>
+        <div class="pn-barra pn-barra-meus">
+          <p>Manutenções e laudos dos aparelhos da sua clínica.</p>
+          <button class="btn btn-pri" type="button" id="pedirLaudo">+ Solicitar laudo</button>
+        </div>
+        <ul class="pn-lista-os" id="listaMinhasOS"></ul>
+      </div>
+
+      <!-- Anúncios (ADM) -->
       <div class="pn-aba" id="aba-anuncios" hidden>
         <div class="pn-barra">
           <select id="anFiltro" aria-label="Filtrar anúncios">
@@ -121,41 +150,63 @@
             <option value="vendido">Vendidos</option>
             <option value="">Todos</option>
           </select>
-          <button class="btn btn-pri" type="button" data-novo-anuncio>+ Anúncio da loja</button>
+          <button class="btn btn-pri" type="button" data-novo-anuncio>+ Anunciar aparelho</button>
         </div>
         <ul class="pn-grade-an" id="listaAnuncios"></ul>
       </div>
 
-      <!-- Meus anúncios (cliente) -->
+      <!-- Meus anúncios (técnico e clínica) -->
       <div class="pn-aba" id="aba-meus" hidden>
         <div class="pn-barra pn-barra-meus">
-          <p>Seu aparelho aparece na vitrine do site depois que a nossa equipe conferir o anúncio.</p>
+          <p>O aparelho aparece na vitrine depois que a administração aprovar. No site o preço aparece como “Sob consulta”.</p>
           <button class="btn btn-pri" type="button" data-novo-anuncio>+ Anunciar aparelho</button>
         </div>
         <ul class="pn-grade-an" id="listaMeus"></ul>
       </div>
 
-      <!-- Usuários (admin) -->
+      <!-- Meu cadastro (clínica) -->
+      <div class="pn-aba" id="aba-cadastro" hidden>
+        <div class="pn-cad">
+          <form class="cartao pn-cartao form-pn" id="formCadastro" novalidate>
+            <h2>Cadastro da clínica</h2>
+            <fieldset>
+              <legend>Responsável</legend>
+              <div class="campo"><label for="cd-nome">Nome do responsável</label><input id="cd-nome" name="nome" required autocomplete="name"><p class="erro">Informe o nome.</p></div>
+              <div class="campo"><label for="cd-login">E-mail pessoal (login)</label><input id="cd-login" type="email" disabled></div>
+            </fieldset>
+            <div id="cdClinica"></div>
+            <p class="pn-msg" aria-live="polite"></p>
+            <button class="btn btn-pri" type="submit">Salvar cadastro</button>
+          </form>
+          <aside class="cartao pn-cartao pn-verif" id="verifWhats"></aside>
+        </div>
+      </div>
+
+      <!-- Usuários (ADM) -->
       <div class="pn-aba" id="aba-usuarios" hidden>
-        <p class="mini pn-dica">Para liberar um técnico: peça que ele crie a conta no site e mude o papel dele aqui para <b>Técnico</b>.</p>
+        <p class="mini pn-dica">Para liberar um técnico: ele cria a conta escolhendo “Técnico da P&amp;B” e você muda o papel dele aqui para <b>Técnico</b>.</p>
         <div class="pn-tabela-wrap"><table class="pn-tabela">
-          <thead><tr><th>Nome</th><th>Contato</th><th>Desde</th><th>Papel</th></tr></thead>
+          <thead><tr><th>Nome</th><th>Contato</th><th>Cadastro</th><th>Papel</th></tr></thead>
           <tbody id="listaUsuarios"></tbody>
         </table></div>
       </div>
     </section>
   </main>
 
-  <!-- Formulário de OS -->
+  <!-- Formulário de OS (ADM e técnicos) -->
   <dialog id="dlgOS" aria-labelledby="osTitulo">
     <form class="dlg-in form-pn" id="formOS" novalidate>
       <header class="dlg-cab">
         <h2 id="osTitulo">Nova ordem de serviço</h2>
         <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
       </header>
+      <p class="pn-alerta" id="osPedido" hidden></p>
 
       <fieldset>
         <legend>Cliente</legend>
+        <div class="campo"><label for="os-clinica-id">Clínica cadastrada</label>
+          <select id="os-clinica-id" name="clinica_id"><option value="">— não é clínica cadastrada —</option></select>
+          <p class="mini">Ligada a uma clínica, a OS aparece no painel dela.</p></div>
         <div class="campo"><label for="os-cliente">Nome do cliente</label><input id="os-cliente" name="cliente_nome" required><p class="erro">Informe o nome.</p></div>
         <div class="duas">
           <div class="campo"><label for="os-tel">WhatsApp</label><input id="os-tel" name="cliente_telefone" type="tel" inputmode="tel" required pattern="\(\d{2}\) \d{4,5}-\d{4}" placeholder="(51) 99999-9999"><p class="erro">Telefone com DDD.</p></div>
@@ -178,7 +229,20 @@
             </select>
           </div>
         </div>
-        <div class="campo"><label for="os-defeito">Defeito relatado</label><textarea id="os-defeito" name="defeito" rows="2"></textarea></div>
+        <div class="campo"><label for="os-defeito">Defeito relatado / pedido do cliente</label><textarea id="os-defeito" name="defeito" rows="2"></textarea></div>
+      </fieldset>
+
+      <fieldset id="osLaudo" hidden>
+        <legend>Laudo</legend>
+        <div class="duas">
+          <div class="campo"><label for="os-tipo-laudo">Tipo de laudo</label><select id="os-tipo-laudo" name="tipo_laudo"></select></div>
+          <div class="campo"><label for="os-data-desejada">Data desejada pelo cliente</label><input id="os-data-desejada" name="data_desejada" type="date"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">PDF do laudo (a clínica baixa pelo painel)</span>
+          <p class="pn-pdf" id="osPdfAtual"></p>
+          <label class="btn btn-sec pn-add-pdf"><input type="file" id="osPdf" accept="application/pdf" hidden> Anexar PDF do laudo</label>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -205,6 +269,33 @@
     </form>
   </dialog>
 
+  <!-- Ver OS (clínica) -->
+  <dialog id="dlgVerOS" aria-labelledby="verOSTitulo">
+    <div class="dlg-in" id="verOSConteudo"></div>
+  </dialog>
+
+  <!-- Solicitar laudo (clínica) -->
+  <dialog id="dlgLaudo" aria-labelledby="laudoTitulo">
+    <form class="dlg-in form-pn" id="formLaudo" novalidate>
+      <header class="dlg-cab">
+        <h2 id="laudoTitulo">Solicitar laudo</h2>
+        <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <div class="duas">
+        <div class="campo"><label for="ld-marca">Marca do aparelho</label><input id="ld-marca" name="marca" required list="marcas"><p class="erro">Informe a marca.</p></div>
+        <div class="campo"><label for="ld-modelo">Modelo</label><input id="ld-modelo" name="modelo" required><p class="erro">Informe o modelo.</p></div>
+      </div>
+      <div class="duas">
+        <div class="campo"><label for="ld-serie">Nº de série</label><input id="ld-serie" name="serie" required><p class="erro">Informe o nº de série (fica na etiqueta atrás do aparelho).</p></div>
+        <div class="campo"><label for="ld-tipo">Tipo de laudo</label><select id="ld-tipo" name="tipo" required></select></div>
+      </div>
+      <div class="campo"><label for="ld-data">Data desejada</label><input id="ld-data" name="data" type="date" required><p class="erro">Escolha uma data a partir de hoje.</p></div>
+      <div class="campo"><label for="ld-obs">Observação</label><textarea id="ld-obs" name="obs" rows="3" placeholder="Ex.: laudo para a vigilância sanitária até o fim do mês"></textarea></div>
+      <p class="pn-msg" aria-live="polite"></p>
+      <div class="dlg-acoes"><button class="btn btn-pri" type="submit">Enviar pedido</button></div>
+    </form>
+  </dialog>
+
   <!-- Formulário de anúncio -->
   <dialog id="dlgAnuncio" aria-labelledby="anTitulo">
     <form class="dlg-in form-pn" id="formAnuncio" novalidate>
@@ -224,7 +315,7 @@
         <div class="campo"><label for="an-ano">Ano</label><input id="an-ano" name="ano" inputmode="numeric" pattern="(19|20)\d{2}" maxlength="4"><p class="erro">Ano com 4 dígitos.</p></div>
       </div>
       <div class="duas">
-        <div class="campo"><label for="an-preco">Preço (R$)</label><input id="an-preco" name="preco" inputmode="decimal" placeholder="Em branco = sob consulta" pattern="[\d.]*(,\d{1,2})?"><p class="erro">Ex.: 85.000</p></div>
+        <div class="campo"><label for="an-preco">Valor pedido (R$)</label><input id="an-preco" name="preco" inputmode="decimal" required placeholder="Ex.: 85.000" pattern="[\d.]+(,\d{1,2})?"><p class="erro">Informe o valor, ex.: 85.000</p><p class="mini">Não aparece no site: lá fica “Sob consulta”.</p></div>
         <div class="campo"><label for="an-cidade">Cidade</label><input id="an-cidade" name="cidade" required autocomplete="address-level2"><p class="erro">Informe a cidade.</p></div>
       </div>
       <div class="campo"><label for="an-esp">Especialidades</label><input id="an-esp" name="especialidades" placeholder="Ex.: Abdômen, Obstetrícia, Vascular"></div>
@@ -240,10 +331,10 @@
 
       <div class="pn-admin-an" id="anAdmin" hidden>
         <div class="duas">
-          <div class="campo"><label for="an-origem">Origem</label><select id="an-origem" name="origem"><option value="loja">Da loja (P&amp;B)</option><option value="cliente">De cliente</option></select></div>
+          <div class="campo"><label for="an-origem">Origem</label><select id="an-origem" name="origem"><option value="loja">Da loja (P&amp;B)</option><option value="cliente">De clínica</option></select></div>
           <div class="campo"><label for="an-status">Situação</label><select id="an-status" name="status"><option value="pendente">Aguardando aprovação</option><option value="aprovado">Na vitrine</option><option value="recusado">Recusado</option><option value="vendido">Vendido</option></select></div>
         </div>
-        <div class="campo"><label for="an-motivo">Motivo da recusa (o cliente vê)</label><input id="an-motivo" name="motivo_recusa"></div>
+        <div class="campo"><label for="an-motivo">Motivo da recusa (o anunciante vê)</label><input id="an-motivo" name="motivo_recusa"></div>
       </div>
 
       <p class="pn-msg" aria-live="polite"></p>
@@ -252,6 +343,11 @@
         <button class="btn pn-perigo" type="button" id="anExcluir" hidden>Excluir</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Cadastro de um usuário (ADM) -->
+  <dialog id="dlgUsuario" aria-labelledby="usuTitulo">
+    <div class="dlg-in" id="usuConteudo"></div>
   </dialog>
 
   <datalist id="marcas"><option>GE</option><option>Philips</option><option>Samsung</option><option>Mindray</option><option>Canon/Toshiba</option><option>Esaote</option><option>SonoScape</option><option>Siemens</option><option>Chison</option></datalist>
