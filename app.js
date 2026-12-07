@@ -217,6 +217,22 @@ function validar(form) {
   return ok;
 }
 
+/* ============ Telefone: (51) 99336-0910 ============ */
+function mascaraTelefone(el) {
+  el.addEventListener("input", () => {
+    let n = el.value.replace(/\D/g, "").replace(/^0+/, "");
+    if (n.length > 11 && n.startsWith("55")) n = n.slice(2);   // colado com +55
+    n = n.slice(0, 11);
+    let v = n;
+    if (n.length > 2) v = `(${n.slice(0, 2)}) ${n.slice(2)}`;
+    if (n.length > 6) {
+      const meio = n.length === 11 ? 7 : 6;   // celular: 5+4 dígitos; fixo: 4+4
+      v = `(${n.slice(0, 2)}) ${n.slice(2, meio)}-${n.slice(meio)}`;
+    }
+    el.value = v;
+  });
+}
+
 /* ============ CEP → endereço (ViaCEP, gratuito e sem cadastro) ============ */
 function iniciarCEP() {
   const cep = $("#ag-cep");
@@ -262,6 +278,7 @@ function iniciarAgenda() {
   });
   iniciarValidacao(form);
   iniciarCEP();
+  mascaraTelefone($("#ag-tel"));
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
