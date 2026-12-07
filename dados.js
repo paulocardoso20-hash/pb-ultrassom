@@ -79,6 +79,7 @@ const CREDITOS_FOTOS = [
   ["Transdutor convexo", "Harrison Keely", "CC BY 4.0"],
   ["Transdutor linear", "Drickey (Wikipedia)", "CC BY-SA 2.5"],
   ["Exame e transdutor em uso", "Wake Tech Community College", "CC0"],
+  ["Gestante em exame de ultrassom", "Scott", "CC BY-SA 3.0"],
 ];
 
 /* Ordens de serviço de DEMONSTRAÇÃO (num site real viriam de um sistema).
