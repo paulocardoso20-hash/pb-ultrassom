@@ -12,7 +12,7 @@ const EMPRESA = {
   horario: "Seg a Sex, 8h às 18h · Plantão para urgências",
   // Contador de acessos gratuito (goatcounter.com). Coloque aqui o código
   // escolhido no cadastro, ex.: "pbultrassom" → painel em pbultrassom.goatcounter.com
-  goatcounter: "",
+  goatcounter: "paulocardoso20",
 };
 
 /* Vitrine de aparelhos (EXEMPLOS — troque pelos seus).
