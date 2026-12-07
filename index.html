@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>P&amp;B Ultrassom — Assistência técnica e venda de aparelhos de ultrassom</title>
+  <link rel="icon" href="img/favicon.png">
+  <meta name="description" content="Assistência técnica especializada em aparelhos de ultrassom (ecógrafos): manutenção corretiva e preventiva, conserto de transdutores, contratos de manutenção e venda de aparelhos novos e usados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="dados.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8.5 12.5 12 7l3.5 5.5"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.2V4h8.2l9.3 9.3a1.5 1.5 0 0 1 0 2.1l-6.1 6.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+      <symbol id="i-probe" viewBox="0 0 24 24"><path d="M6 4h12l-1.5 8h-9z"/><path d="M6 4q6-3 12 0M12 12v3c0 2.5 4 2.5 4 6"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a2 2 0 0 0 3 3l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.6-.6-2.3z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.3-4.5A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3.5l2-6 4 12 3-9 2 3H22"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3.5 3.5V16H14"/><circle cx="6" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topo">
+    <div class="wrap topo-in">
+      <a class="logo" href="#inicio" aria-label="Página inicial">
+        <img src="img/logo.webp" width="48" height="48" alt="">
+        <span data-empresa="nome">P&amp;B Ultrassom</span>
+      </a>
+
+      <button class="menu-btn" popovertarget="menu" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav id="menu" popover aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#aparelhos">Aparelhos</a></li>
+          <li><a href="#pecas">Transdutores e peças</a></li>
+          <li><a href="#contratos">Contratos</a></li>
+          <li><a href="#os">Consultar OS</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a class="btn btn-pri" href="#agendar">Agendar visita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- TELA INICIAL -->
+    <section class="view inicio" id="inicio" aria-labelledby="t-ini">
+      <div class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-txt">
+            <p class="selo"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Atendimento em todo RS e SC</p>
+            <h1 id="t-ini">Assistência técnica e venda de <em>ultrassom</em></h1>
+            <p class="lead">Manutenção, conserto de transdutores e aparelhos novos e usados revisados. Seu equipamento funcionando, sem parar a clínica.</p>
+            <div class="acoes">
+              <a class="btn btn-pri btn-lg" href="#agendar">Agendar visita técnica</a>
+              <a class="btn btn-claro btn-lg" href="#aparelhos">Ver aparelhos</a>
+            </div>
+          </div>
+          <figure class="hero-foto">
+            <img src="img/exame.webp" width="560" height="420" alt="Exame de ultrassom em andamento" fetchpriority="high">
+            <figcaption class="hero-selo">
+              <img src="img/logo.webp" width="44" height="44" alt="">
+              <span><b data-empresa="nome">P&amp;B Ultrassom</b><small data-empresa="slogan">Soluções Inteligentes</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 class="atalhos-tit">O que você precisa?</h2>
+        <nav class="atalhos" aria-label="Áreas do site">
+          <a class="atalho at-dest" href="#agendar"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Agendar visita técnica</b><small>Em todo RS e SC</small></a>
+          <a class="atalho" href="#aparelhos"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><b>Comprar aparelho</b><small>Novos e usados revisados</small></a>
+          <button class="atalho" type="button" data-anunciar><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><b>Vender meu aparelho</b><small>Anuncie no nosso site</small></button>
+          <a class="atalho" href="#pecas"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><b>Transdutores e peças</b><small>Conserto e venda</small></a>
+          <a class="atalho" href="#contratos"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg><b>Contratos de manutenção</b><small>Para clínicas e hospitais</small></a>
+          <a class="atalho" href="#os"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><b>Consultar meu reparo</b><small>Status da ordem de serviço</small></a>
+          <a class="atalho" href="#servicos"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><b>Nossos serviços</b><small>O que fazemos</small></a>
+          <a class="atalho at-wa" data-wa href="#"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b>Falar no WhatsApp</b><small>Resposta rápida</small></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="view sec" id="servicos" aria-labelledby="t-serv" hidden>
+      <div class="wrap">
+        <header class="sec-cab">
+          <p class="sobre">O que fazemos</p>
+          <h2 id="t-serv">Serviços técnicos em ultrassom</h2>
+        </header>
+        <ul class="grade-serv">
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><h3>Manutenção corretiva</h3><p>Diagnóstico e reparo de aparelhos que não ligam, travam, perdem imagem ou apresentam erros de sistema.</p></li>
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Manutenção preventiva</h3><p>Limpeza, testes de segurança elétrica, verificação de imagem e relatório para vigilância sanitária.</p></li>
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><h3>Conserto de transdutores</h3><p>Troca de lente acústica, cabos e conectores, recuperação de elementos e teste de cristais.</p></li>
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><h3>Calibração e laudo</h3><p>Laudo técnico com testes em phantom para auditorias, ANVISA e convênios.</p></li>
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>Instalação e mudança</h3><p>Desmontagem, transporte seguro e reinstalação do equipamento na nova sala ou unidade.</p></li>
+          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><h3>Treinamento</h3><p>Treinamento de operação para médicos e técnicos após compra ou atualização de software.</p></li>
+        </ul>
+        <div class="marcas">
+          <span>Marcas atendidas:</span>
+          <ul><li>GE</li><li>Philips</li><li>Samsung</li><li>Mindray</li><li>Canon/Toshiba</li><li>Esaote</li><li>SonoScape</li><li>Siemens</li><li>Chison</li></ul>
+        </div>
+        <div class="acoes"><a class="btn btn-pri btn-lg" href="#agendar">Agendar visita técnica</a></div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section class="view sec sec-destaque" id="agendar" hidden aria-labelledby="t-ag">
+      <div class="wrap ag">
+        <div class="ag-txt">
+          <p class="sobre">Agendamento</p>
+          <h2 id="t-ag">Agende uma visita técnica</h2>
+          <p>Preencha os dados do aparelho e escolha a melhor data. A solicitação chega direto no nosso WhatsApp e confirmamos o horário em até 24h úteis.</p>
+          <ol class="passos">
+            <li><strong>Você envia</strong> o pedido com data e período preferidos.</li>
+            <li><strong>Confirmamos</strong> o horário e o técnico responsável.</li>
+            <li><strong>Atendemos</strong> no local e enviamos o relatório.</li>
+          </ol>
+          <p class="aviso">Aparelho parado com paciente agendado? Marque <strong>Urgente</strong> e priorizamos o atendimento.</p>
+        </div>
+
+        <form class="cartao form" id="formAgenda" novalidate>
+          <fieldset>
+            <legend>Seus dados</legend>
+            <div class="campo">
+              <label for="ag-nome">Nome do responsável</label>
+              <input id="ag-nome" name="nome" required autocomplete="name">
+              <p class="erro">Informe seu nome.</p>
+            </div>
+            <div class="duas">
+              <div class="campo">
+                <label for="ag-local">Clínica / Hospital</label>
+                <input id="ag-local" name="local" autocomplete="organization">
+              </div>
+              <div class="campo">
+                <label for="ag-tel">WhatsApp</label>
+                <input id="ag-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" pattern="[\d\s()+\-]{10,}">
+                <p class="erro">Informe um telefone com DDD.</p>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="ag-end">Endereço do atendimento</label>
+              <input id="ag-end" name="endereco" required autocomplete="street-address">
+              <p class="erro">Informe o endereço.</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Aparelho</legend>
+            <div class="duas">
+              <div class="campo">
+                <label for="ag-marca">Marca</label>
+                <select id="ag-marca" name="marca" required>
+                  <option value="">Selecione</option>
+                  <option>GE</option><option>Philips</option><option>Samsung</option><option>Mindray</option>
+                  <option>Canon/Toshiba</option><option>Esaote</option><option>SonoScape</option><option>Siemens</option>
+                  <option>Chison</option><option>Outra</option>
+                </select>
+                <p class="erro">Escolha a marca.</p>
+              </div>
+              <div class="campo">
+                <label for="ag-modelo">Modelo</label>
+                <input id="ag-modelo" name="modelo" placeholder="Ex.: Logiq P6">
+              </div>
+            </div>
+            <div class="campo">
+              <label for="ag-serv">Tipo de serviço</label>
+              <select id="ag-serv" name="servico" required>
+                <option value="">Selecione</option>
+                <option>Manutenção corretiva (defeito)</option>
+                <option>Manutenção preventiva</option>
+                <option>Avaliação de transdutor</option>
+                <option>Calibração e laudo técnico</option>
+                <option>Instalação / mudança</option>
+                <option>Treinamento</option>
+                <option>Vistoria de aparelho para compra</option>
+              </select>
+              <p class="erro">Escolha o serviço.</p>
+            </div>
+            <div class="campo">
+              <label for="ag-desc">Descreva o problema</label>
+              <textarea id="ag-desc" name="descricao" rows="3" placeholder="Ex.: imagem com faixa escura no transdutor convexo"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Quando?</legend>
+            <div class="duas">
+              <div class="campo">
+                <label for="ag-data">Data preferida</label>
+                <input id="ag-data" name="data" type="date" required>
+                <p class="erro">Escolha uma data a partir de amanhã (seg a sáb).</p>
+              </div>
+              <div class="campo">
+                <span class="rot" id="rot-per">Período</span>
+                <div class="pilulas" role="radiogroup" aria-labelledby="rot-per">
+                  <label><input type="radio" name="periodo" value="Manhã" checked> Manhã</label>
+                  <label><input type="radio" name="periodo" value="Tarde"> Tarde</label>
+                </div>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" name="urgente"> Urgente — aparelho parado</label>
+          </fieldset>
+
+          <button class="btn btn-pri btn-lg btn-cheio" type="submit">Enviar pedido pelo WhatsApp</button>
+          <p class="mini">Ao enviar, abriremos o WhatsApp com a mensagem pronta. Nada é enviado sem a sua confirmação.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- APARELHOS -->
+    <section class="view sec" id="aparelhos" hidden aria-labelledby="t-ap">
+      <div class="wrap">
+        <header class="sec-cab cab-linha">
+          <div>
+            <p class="sobre">Vitrine</p>
+            <h2 id="t-ap">Aparelhos de ultrassom novos e usados</h2>
+            <p>Aparelhos nossos, revisados em bancada, e anúncios de clientes com vistoria técnica opcional.</p>
+          </div>
+          <button class="btn btn-sec" type="button" id="abrirAnunciar">+ Anunciar meu aparelho</button>
+        </header>
+
+        <form class="filtros" id="filtros" role="search" aria-label="Filtrar aparelhos">
+          <div class="pilulas" role="group" aria-label="Condição">
+            <label><input type="radio" name="cond" value="todos" checked> Todos</label>
+            <label><input type="radio" name="cond" value="novo"> Novos</label>
+            <label><input type="radio" name="cond" value="usado"> Usados</label>
+            <label><input type="radio" name="cond" value="cliente"> De clientes</label>
+          </div>
+          <label class="sr" for="f-tipo">Tipo</label>
+          <select id="f-tipo" name="tipo">
+            <option value="">Portátil e fixo</option>
+            <option value="portatil">Portátil</option>
+            <option value="fixo">Fixo (carrinho)</option>
+          </select>
+          <label class="sr" for="f-marca">Marca</label>
+          <select id="f-marca" name="marca"><option value="">Todas as marcas</option></select>
+          <label class="sr" for="f-busca">Buscar</label>
+          <input id="f-busca" name="busca" type="search" placeholder="Buscar modelo ou especialidade">
+        </form>
+
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <ul class="grade-ap" id="listaAparelhos"></ul>
+      </div>
+    </section>
+
+    <!-- PEÇAS -->
+    <section class="view sec sec-suave" id="pecas" hidden aria-labelledby="t-pc">
+      <div class="wrap">
+        <header class="sec-cab">
+          <p class="sobre">Transdutores e peças</p>
+          <h2 id="t-pc">Conserto e venda de transdutores</h2>
+          <p>O transdutor é a peça que mais sofre no dia a dia. Consertamos ou fornecemos um novo/recondicionado, com teste de elementos antes da entrega.</p>
+        </header>
+        <ul class="grade-pc" id="listaPecas"></ul>
+        <div class="faixa">
+          <img class="faixa-foto" src="img/transdutor-uso.webp" width="320" height="240" loading="lazy" alt="Transdutor de ultrassom em uso durante exame">
+          <div>
+            <h3>Sinais de que o transdutor precisa de reparo</h3>
+            <ul class="sinais">
+              <li>Faixas escuras verticais na imagem</li>
+              <li>Lente descolando, rachada ou com bolhas</li>
+              <li>Cabo com isolamento danificado</li>
+              <li>Ruído ou imagem que some ao mexer o cabo</li>
+            </ul>
+          </div>
+          <a class="btn btn-pri btn-lg" id="btnPeca" href="#">Pedir orçamento de transdutor</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRATOS -->
+    <section class="view sec" id="contratos" hidden aria-labelledby="t-ct">
+      <div class="wrap">
+        <header class="sec-cab centro">
+          <p class="sobre">Contratos de manutenção</p>
+          <h2 id="t-ct">Previsibilidade para quem não pode parar</h2>
+          <p>Visitas preventivas programadas, prioridade no atendimento e desconto em peças.</p>
+        </header>
+        <ul class="planos">
+          <li class="cartao plano">
+            <h3>Essencial</h3>
+            <p class="p-para">Consultórios com 1 aparelho</p>
+            <p class="p-preco">Sob consulta</p>
+            <ul><li>2 preventivas por ano</li><li>Atendimento corretivo em até 72h</li><li>10% de desconto em peças</li><li>Relatório técnico por visita</li></ul>
+            <button class="btn btn-sec btn-cheio" data-plano="Essencial">Quero este plano</button>
+          </li>
+          <li class="cartao plano plano-dest">
+            <span class="fita">Mais escolhido</span>
+            <h3>Clínica</h3>
+            <p class="p-para">Clínicas com 2 a 5 aparelhos</p>
+            <p class="p-preco">Sob consulta</p>
+            <ul><li>4 preventivas por ano</li><li>Atendimento corretivo em até 24h</li><li>20% de desconto em peças</li><li>Aparelho reserva em reparos longos</li><li>Laudo anual para vigilância sanitária</li></ul>
+            <button class="btn btn-pri btn-cheio" data-plano="Clínica">Quero este plano</button>
+          </li>
+          <li class="cartao plano">
+            <h3>Hospitalar</h3>
+            <p class="p-para">Hospitais e redes</p>
+            <p class="p-preco">Sob consulta</p>
+            <ul><li>Preventivas mensais</li><li>Plantão para urgências</li><li>Peças inclusas (conforme contrato)</li><li>Gestão do parque de equipamentos</li><li>Treinamento periódico das equipes</li></ul>
+            <button class="btn btn-sec btn-cheio" data-plano="Hospitalar">Quero este plano</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ORDEM DE SERVIÇO -->
+    <section class="view sec sec-suave" id="os" hidden aria-labelledby="t-os">
+      <div class="wrap os">
+        <div>
+          <p class="sobre">Acompanhe seu reparo</p>
+          <h2 id="t-os">Consultar ordem de serviço</h2>
+          <p>Digite o número da OS que está no seu comprovante de entrega.</p>
+          <form id="formOS" class="os-form">
+            <label for="os-num">Número da OS</label>
+            <div class="linha">
+              <input id="os-num" name="os" inputmode="numeric" pattern="\d{3,8}" required placeholder="Ex.: 1024">
+              <button class="btn btn-pri" type="submit">Consultar</button>
+            </div>
+            <p class="mini">Para testar a demonstração, use 1024, 1025 ou 1026.</p>
+          </form>
+        </div>
+        <div class="cartao os-res" id="osResultado" aria-live="polite">
+          <p class="vazio">O andamento do seu reparo aparece aqui.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="view sec" id="contato" hidden aria-labelledby="t-co">
+      <div class="wrap contato">
+        <div>
+          <p class="sobre">Fale com a gente</p>
+          <h2 id="t-co">Atendimento técnico e comercial</h2>
+          <ul class="info">
+            <li><span>WhatsApp</span><a data-empresa="telefone" data-wa href="#">(51) 99336-0910</a></li>
+            <li><span>E-mail</span><a data-empresa="email" data-mail href="#">paulocardoso20@gmail.com</a></li>
+            <li><span>Região</span><b data-empresa="cidade">Todo o Rio Grande do Sul e Santa Catarina</b></li>
+            <li><span>Horário</span><b data-empresa="horario">Seg a Sex, 8h às 18h</b></li>
+          </ul>
+        </div>
+        <details class="cartao faq" name="faq" open>
+          <summary>Quais regiões vocês atendem?</summary>
+          <p>Fazemos visita técnica em todo o Rio Grande do Sul e Santa Catarina. Aparelhos e transdutores de outros estados podem ser enviados por transportadora.</p>
+        </details>
+        <details class="cartao faq" name="faq">
+          <summary>Quanto custa o orçamento?</summary>
+          <p>O diagnóstico em bancada é gratuito se o reparo for aprovado. Visitas técnicas têm taxa de deslocamento informada no agendamento.</p>
+        </details>
+        <details class="cartao faq" name="faq">
+          <summary>Como anunciar meu aparelho no site?</summary>
+          <p>Clique em “Anunciar meu aparelho” na vitrine, envie as informações e fotos pelo WhatsApp. Publicamos após conferência; a vistoria técnica é opcional e dá mais segurança ao comprador.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rod-in">
+      <p><b data-empresa="nome">P&amp;B Ultrassom</b> · <span data-empresa="slogan">Soluções Inteligentes</span></p>
+      <nav class="rod-links" aria-label="Rodapé">
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#aparelhos">Aparelhos</a><a href="#contato">Contato</a>
+      </nav>
+      <p class="mini">Marcas citadas pertencem aos seus fabricantes. Não somos representante oficial, salvo indicação.</p>
+      <details class="creditos">
+        <summary>Créditos das fotos</summary>
+        <ul id="listaCreditos"></ul>
+      </details>
+    </div>
+  </footer>
+
+  <a class="wa-flutua" data-wa href="#" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4Z"/></svg>
+  </a>
+
+  <!-- Detalhe do aparelho -->
+  <dialog id="dlgAparelho" closedby="any" aria-labelledby="dlgApTitulo">
+    <div class="dlg-in" id="dlgApConteudo"></div>
+  </dialog>
+
+  <!-- Anunciar aparelho -->
+  <dialog id="dlgAnunciar" closedby="any" aria-labelledby="dlgAnTitulo">
+    <form class="dlg-in form" id="formAnunciar" novalidate>
+      <header class="dlg-cab">
+        <h2 id="dlgAnTitulo">Anunciar meu aparelho</h2>
+        <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      </header>
+      <p>Seu aparelho aparece na vitrine como <b>anúncio de cliente</b>. As fotos você envia depois, na conversa do WhatsApp.</p>
+      <div class="campo"><label for="an-nome">Seu nome</label><input id="an-nome" name="nome" required autocomplete="name"><p class="erro">Informe seu nome.</p></div>
+      <div class="duas">
+        <div class="campo"><label for="an-marca">Marca</label><input id="an-marca" name="marca" required><p class="erro">Informe a marca.</p></div>
+        <div class="campo"><label for="an-modelo">Modelo</label><input id="an-modelo" name="modelo" required><p class="erro">Informe o modelo.</p></div>
+      </div>
+      <div class="duas">
+        <div class="campo"><label for="an-ano">Ano</label><input id="an-ano" name="ano" inputmode="numeric" pattern="(19|20)\d{2}"><p class="erro">Ano com 4 dígitos.</p></div>
+        <div class="campo"><label for="an-preco">Preço pretendido (R$)</label><input id="an-preco" name="preco" inputmode="decimal" placeholder="Opcional"></div>
+      </div>
+      <div class="campo"><label for="an-trans">Transdutores que acompanham</label><input id="an-trans" name="transdutores" placeholder="Ex.: convexo, linear, endocavitário"></div>
+      <div class="campo"><label for="an-cid">Cidade</label><input id="an-cid" name="cidade" required autocomplete="address-level2"><p class="erro">Informe a cidade.</p></div>
+      <label class="check"><input type="checkbox" name="vistoria"> Quero vistoria técnica P&amp;B (recomendado)</label>
+      <button class="btn btn-pri btn-cheio" type="submit">Enviar anúncio pelo WhatsApp</button>
+    </form>
+  </dialog>
+
+  <div class="sr" id="avisos" aria-live="assertive"></div>
+</body>
+</html>
