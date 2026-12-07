@@ -163,23 +163,23 @@
 
           <fieldset>
             <legend>Endereço do atendimento</legend>
-            <div class="duas">
+            <div class="campo campo-cep">
+              <label for="ag-cep">CEP</label>
+              <input id="ag-cep" name="cep" required inputmode="numeric" autocomplete="postal-code" pattern="\d{5}-\d{3}" maxlength="9" placeholder="00000-000">
+              <p class="erro">Informe um CEP com 8 números.</p>
+              <p class="mini cep-status" id="cep-status" aria-live="polite">Digite o CEP e o endereço se preenche sozinho.</p>
+            </div>
+            <div class="rua-num">
               <div class="campo">
-                <label for="ag-cep">CEP</label>
-                <input id="ag-cep" name="cep" required inputmode="numeric" autocomplete="postal-code" pattern="\d{5}-\d{3}" maxlength="9" placeholder="00000-000">
-                <p class="erro">Informe um CEP com 8 números.</p>
-                <p class="mini cep-status" id="cep-status" aria-live="polite">Digite o CEP e o endereço se preenche sozinho.</p>
+                <label for="ag-rua">Rua / Avenida</label>
+                <input id="ag-rua" name="rua" required autocomplete="address-line1">
+                <p class="erro">Informe a rua.</p>
               </div>
               <div class="campo">
                 <label for="ag-num">Número</label>
                 <input id="ag-num" name="numero" required>
-                <p class="erro">Informe o número (ou "s/n").</p>
+                <p class="erro">Informe o nº.</p>
               </div>
-            </div>
-            <div class="campo">
-              <label for="ag-rua">Rua / Avenida</label>
-              <input id="ag-rua" name="rua" required autocomplete="address-line1">
-              <p class="erro">Informe a rua.</p>
             </div>
             <div class="duas">
               <div class="campo">

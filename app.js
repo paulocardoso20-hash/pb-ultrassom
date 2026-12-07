@@ -242,7 +242,7 @@ function iniciarCEP() {
       for (const [k, el] of Object.entries(campos)) {
         if (d[k]) { el.value = d[k]; el.dataset.tocado = "1"; sincronizar(el); }
       }
-      aviso(`${d.localidade}/${d.uf} ✓`, "ok");
+      aviso("");
       (d.logradouro ? $("#ag-num") : $("#ag-rua")).focus();
     } catch {
       if (n === ultimo) aviso("Sem conexão para buscar o CEP. Preencha o endereço abaixo.", "aviso-cep");
