@@ -57,6 +57,7 @@
           <li><a href="#contratos">Contratos</a></li>
           <li><a href="#os">Consultar OS</a></li>
           <li><a href="#contato">Contato</a></li>
+          <li><a href="painel.html">Entrar</a></li>
           <li><a class="btn btn-pri" href="#agendar">Agendar visita</a></li>
         </ul>
       </nav>
@@ -370,14 +371,16 @@
         <div>
           <p class="sobre">Acompanhe seu reparo</p>
           <h2 id="t-os">Consultar ordem de serviço</h2>
-          <p>Digite o número da OS que está no seu comprovante de entrega.</p>
+          <p>Digite o número da OS que está no seu comprovante e os 4 últimos dígitos do telefone cadastrado.</p>
           <form id="formOS" class="os-form">
-            <label for="os-num">Número da OS</label>
-            <div class="linha">
-              <input id="os-num" name="os" inputmode="numeric" pattern="\d{3,8}" required placeholder="Ex.: 1024">
+            <div class="os-campos">
+              <div><label for="os-num">Número da OS</label>
+                <input id="os-num" name="os" inputmode="numeric" pattern="\d{3,8}" required placeholder="Ex.: 1024"></div>
+              <div><label for="os-fim">4 últimos dígitos do telefone</label>
+                <input id="os-fim" name="final" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="Ex.: 0910" autocomplete="off"></div>
               <button class="btn btn-pri" type="submit">Consultar</button>
             </div>
-            <p class="mini">Para testar a demonstração, use 1024, 1025 ou 1026.</p>
+            <p class="mini" id="osDemo">Para testar a demonstração, use 1024, 1025 ou 1026 com qualquer final.</p>
           </form>
         </div>
         <div class="cartao os-res" id="osResultado" aria-live="polite">
@@ -419,7 +422,7 @@
     <div class="wrap rod-in">
       <p><b data-empresa="nome">P&amp;B Ultrassom</b> · <span data-empresa="slogan">Soluções Inteligentes</span></p>
       <nav class="rod-links" aria-label="Rodapé">
-        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#aparelhos">Aparelhos</a><a href="#contato">Contato</a>
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#aparelhos">Aparelhos</a><a href="#contato">Contato</a><a href="painel.html">Área restrita</a>
       </nav>
       <p class="mini">Marcas citadas pertencem aos seus fabricantes. Não somos representante oficial, salvo indicação.</p>
       <details class="creditos">

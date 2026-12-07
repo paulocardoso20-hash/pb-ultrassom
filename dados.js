@@ -15,6 +15,14 @@ const EMPRESA = {
   goatcounter: "paulocardoso20",
 };
 
+// Banco de dados e login (supabase.com → Project Settings → API).
+// A chave "anon/publishable" é pública por natureza: a segurança fica nas regras do banco.
+// Enquanto estiver vazio, o site usa os exemplos deste arquivo e o login fica desligado.
+const SUPABASE = {
+  url: "https://igxepqwbwqsglsschosl.supabase.co",
+  chave: "sb_publishable_pkJ1fIIFybmGeAYT1PPeSg_SwVazQxp",
+};
+
 /* Vitrine de aparelhos (EXEMPLOS — troque pelos seus).
    condicao: "novo" | "usado"
    origem:   "loja" (nosso) | "cliente" (anúncio de cliente)

@@ -1,0 +1,141 @@
+/* =========================================================
+   Área restrita (painel.html) — complementa estilo.css
+   ========================================================= */
+[hidden] { display: none !important; }
+.pn { background: var(--fundo-suave); min-height: 100dvh; }
+.pn-main { padding-block: 28px 60px; }
+.pn-carregando { text-align: center; color: var(--texto-2); padding: 60px 0; }
+.pn-cartao { padding: 28px; }
+.pn-cartao h1 { margin-top: 0; }
+
+/* Cabeçalho: quem está logado */
+.pn-quem { display: flex; align-items: center; gap: 12px; }
+.pn-quem > span { display: flex; flex-direction: column; text-align: right; line-height: 1.2; }
+.pn-quem small { color: var(--texto-2); font-size: .8rem; }
+.pn-quem .btn { min-height: 40px; padding-inline: 1em; }
+
+/* Entrar / criar conta */
+.pn-entrar { display: grid; grid-template-columns: 1fr minmax(320px, 440px); gap: 40px; align-items: start; padding-top: 20px; }
+.pn-entrar h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 .5em; letter-spacing: -.02em; }
+.pn-lista { padding: 0; margin: 0; list-style: none; display: grid; gap: 12px; color: var(--texto-2); }
+.pn-lista b { color: var(--texto); }
+.pn-abas-login { display: grid; grid-template-columns: 1fr 1fr; background: var(--fundo-suave); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+.pn-abas-login button { font: inherit; font-weight: 700; border: 0; background: transparent; color: var(--texto-2); min-height: 42px; border-radius: 9px; cursor: pointer; }
+.pn-abas-login button[aria-selected="true"] { background: var(--cartao); color: var(--marca); box-shadow: var(--sombra); }
+.form-pn h2 { margin-top: 0; font-size: 1.2rem; }
+.form-pn fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.form-pn fieldset + fieldset { padding-top: 18px; border-top: 1px solid var(--borda); }
+.form-pn legend { font-weight: 800; margin-bottom: 10px; float: left; width: 100%; }
+.form-pn legend + * { clear: both; }
+/* Senha com botão de mostrar */
+.senha-box { position: relative; }
+.senha-box input { padding-right: 52px; }
+.olho { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 0; background: none; color: var(--texto-2); cursor: pointer; border-radius: 10px; display: grid; place-items: center; }
+.olho:hover { color: var(--marca); }
+.olho svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.olho .risco { display: none; }
+.olho[aria-pressed="true"] .risco { display: inline; }
+.senha-box:has(:is(:user-invalid, .user-invalid-fallback)) ~ .erro { display: block; }
+.pn-link { display: block; margin: 12px auto 0; background: none; border: 0; color: var(--marca); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; min-height: 44px; }
+.pn-msg { margin: 0 0 12px; font-weight: 600; font-size: .92rem; }
+.pn-msg:empty { display: none; }
+.pn-msg.erro-msg { color: var(--erro); }
+.pn-msg.ok-msg { color: var(--ok); }
+
+/* Abas do sistema */
+.pn-abas { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--borda); margin-bottom: 22px; }
+.pn-abas button { font: inherit; font-weight: 700; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--texto-2); padding: 12px 14px; cursor: pointer; white-space: nowrap; min-height: 48px; }
+.pn-abas button[aria-current="page"] { color: var(--marca); border-bottom-color: var(--marca); }
+.pn-abas button:hover { color: var(--texto); }
+
+/* Barra de busca/filtros */
+.pn-barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.pn-barra input[type=search] { flex: 1 1 260px; width: auto; }
+.pn-barra select { width: auto; flex: 0 1 220px; }
+.pn-barra .btn { margin-left: auto; }
+.pn-barra-meus p { margin: 0; flex: 1 1 300px; color: var(--texto-2); }
+
+/* Resumo de OS */
+.pn-resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.pn-resumo button { font: inherit; text-align: left; background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 16px; cursor: pointer; color: var(--texto); }
+.pn-resumo button[aria-pressed="true"] { border-color: var(--marca); box-shadow: 0 0 0 2px color-mix(in srgb, var(--marca) 25%, transparent); }
+.pn-resumo b { display: block; font-size: 1.7rem; line-height: 1.1; }
+.pn-resumo span { color: var(--texto-2); font-size: .88rem; font-weight: 600; }
+.pn-resumo .atraso b { color: var(--erro); }
+
+/* Lista de OS */
+.pn-lista-os { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pn-os { display: grid; grid-template-columns: 90px 1fr auto; gap: 6px 18px; align-items: center; background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 14px 18px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.pn-os:hover { border-color: color-mix(in srgb, var(--marca) 50%, var(--borda)); }
+.pn-os-num { font-weight: 800; font-size: 1.1rem; color: var(--marca); }
+.pn-os-num small { display: block; font-size: .75rem; color: var(--texto-2); font-weight: 600; }
+.pn-os-info b { display: block; }
+.pn-os-info span { color: var(--texto-2); font-size: .9rem; }
+.pn-os-datas { text-align: right; font-size: .85rem; color: var(--texto-2); display: grid; gap: 2px; }
+.pn-os-datas .atrasada { color: var(--erro); font-weight: 700; }
+.pn-etapa { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--marca) 12%, transparent); color: var(--marca); margin-top: 4px; }
+.pn-etapa[data-e="4"] { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.pn-vazio { text-align: center; color: var(--texto-2); padding: 40px 10px; background: var(--cartao); border: 1px dashed var(--borda); border-radius: 14px; }
+
+/* Grade de anúncios */
+.pn-grade-an { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.pn-an { background: var(--cartao); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.pn-an-img { aspect-ratio: 4 / 3; background: var(--fundo-suave); display: grid; place-items: center; color: var(--texto-2); font-size: .9rem; }
+.pn-an-img img { width: 100%; height: 100%; object-fit: cover; }
+.pn-an-corpo { padding: 14px 16px; display: grid; gap: 4px; flex: 1; }
+.pn-an-corpo h3 { margin: 0; font-size: 1.05rem; }
+.pn-an-corpo p { margin: 0; color: var(--texto-2); font-size: .9rem; }
+.pn-an-acoes { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 16px 16px; }
+.pn-an-acoes .btn { flex: 1 1 auto; min-height: 40px; padding-inline: .9em; font-size: .9rem; }
+.pn-status { justify-self: start; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+.pn-status[data-s="pendente"] { background: light-dark(#fff4d6, #3a2f10); color: light-dark(#7a5300, #ffd479); }
+.pn-status[data-s="aprovado"] { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.pn-status[data-s="recusado"] { background: color-mix(in srgb, var(--erro) 12%, transparent); color: var(--erro); }
+.pn-status[data-s="vendido"] { background: var(--fundo-suave); color: var(--texto-2); }
+
+/* Fotos no formulário de anúncio */
+.pn-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.pn-fotos:empty { display: none; }
+.pn-foto { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--fundo-suave); }
+.pn-foto img { width: 100%; height: 100%; object-fit: cover; }
+.pn-foto button { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .65); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.pn-add-foto { align-self: start; cursor: pointer; }
+.pn-add-foto:has(input:focus-visible) { outline: 3px solid var(--marca); outline-offset: 2px; }
+.pn-aviso-an { background: color-mix(in srgb, var(--erro) 10%, transparent); color: var(--erro); padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+.pn-admin-an { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--fundo-suave); }
+
+/* Histórico da OS */
+.pn-historico { margin: 4px 0 16px; padding: 14px 16px; border-radius: 12px; background: var(--fundo-suave); }
+.pn-historico h3 { margin: 0 0 8px; font-size: 1rem; }
+.pn-historico ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .9rem; }
+.pn-historico small { color: var(--texto-2); }
+
+/* Usuários */
+.pn-dica { margin: 0 0 14px; }
+.pn-tabela-wrap { overflow-x: auto; background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; }
+.pn-tabela { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pn-tabela th, .pn-tabela td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+.pn-tabela tr:last-child td { border-bottom: 0; }
+.pn-tabela th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-2); }
+.pn-tabela select { min-height: 40px; width: auto; }
+.pn-tabela small { color: var(--texto-2); }
+
+/* Utilidades de formulário */
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
+.pn-perigo { background: transparent; color: var(--erro); border-color: color-mix(in srgb, var(--erro) 45%, transparent); }
+.pn-perigo:hover { background: color-mix(in srgb, var(--erro) 8%, transparent); }
+#dlgOS, #dlgAnuncio { width: min(720px, 100% - 24px); }
+
+@media (max-width: 860px) {
+  .pn-entrar { grid-template-columns: 1fr; gap: 20px; }
+  .pn-resumo { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .tres { grid-template-columns: 1fr; }
+  .pn-os { grid-template-columns: 1fr; }
+  .pn-os-num { display: flex; gap: 8px; align-items: baseline; }
+  .pn-os-datas { text-align: left; grid-auto-flow: column; justify-content: start; gap: 14px; }
+  .pn-quem > span { display: none; }
+  .pn-barra .btn { margin-left: 0; flex: 1 1 100%; }
+  .pn-cartao { padding: 20px; }
+}

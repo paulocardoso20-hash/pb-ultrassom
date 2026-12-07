@@ -304,10 +304,34 @@ function iniciarAgenda() {
   form.addEventListener("focusin", () => rastrear("interesse", { item: "Formulário de agendamento" }), { once: true });
 }
 
+/* ============ Banco de dados (Supabase) — só se configurado em dados.js ============ */
+const temBanco = !!(SUPABASE.url && SUPABASE.chave);
+async function api(caminho, opcoes = {}) {
+  const r = await fetch(`${SUPABASE.url}/rest/v1/${caminho}`, {
+    ...opcoes,
+    headers: { apikey: SUPABASE.chave, "Content-Type": "application/json", ...(opcoes.headers || {}) },
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+const urlFoto = (caminho) => `${SUPABASE.url}/storage/v1/object/public/anuncios/${caminho.split("/").map(encodeURIComponent).join("/")}`;
+const separar = (t) => String(t || "").split(",").map((x) => x.trim()).filter(Boolean);
+// anúncio do banco → mesmo formato dos exemplos de dados.js
+const doBanco = (a) => ({
+  id: a.id, marca: a.marca, modelo: a.modelo, tipo: a.tipo, condicao: a.condicao, origem: a.origem,
+  ano: a.ano, preco: a.preco != null ? Number(a.preco) : null, cidade: a.cidade,
+  especialidades: separar(a.especialidades), transdutores: separar(a.transdutores),
+  garantia: a.origem === "cliente" ? (a.quer_vistoria ? "Vistoria P&B solicitada pelo anunciante" : "Vistoria P&B disponível") : "Consulte",
+  descricao: a.descricao || "", fotos: (a.fotos || []).map(urlFoto),
+});
+
 /* ============ Vitrine ============ */
+let aparelhos = temBanco ? [] : APARELHOS;
+const fotoDe = (a) => a.fotos?.[0] || (a.foto ? `img/${a.foto}` : "");
 function midiaAparelho(a, lazy = true) {
-  return a.foto
-    ? `<img src="img/${esc(a.foto)}" alt="${esc(a.marca)} ${esc(a.modelo)}" width="800" height="600"${lazy ? ' loading="lazy"' : ""} decoding="async">`
+  const src = fotoDe(a);
+  return src
+    ? `<img src="${esc(src)}" alt="${esc(a.marca)} ${esc(a.modelo)}" width="800" height="600"${lazy ? ' loading="lazy"' : ""} decoding="async">`
     : svgAparelho(a.tipo);
 }
 function cartaoAparelho(a) {
@@ -319,7 +343,7 @@ function cartaoAparelho(a) {
   return `<li class="cartao ap">
     <div class="ap-img">${midiaAparelho(a)}<div class="tags">${tags}</div></div>
     <div class="ap-corpo">
-      <p class="ap-marca">${esc(a.marca)} · ${a.ano}</p>
+      <p class="ap-marca">${[esc(a.marca), a.ano, a.cidade && esc(a.cidade)].filter(Boolean).join(" · ")}</p>
       <h3>${esc(a.modelo)}</h3>
       <p class="ap-esp">${a.especialidades.map(esc).join(" · ")}</p>
       <div class="ap-rodape">
@@ -330,51 +354,55 @@ function cartaoAparelho(a) {
   </li>`;
 }
 
-function iniciarVitrine() {
+async function iniciarVitrine() {
   const lista = $("#listaAparelhos");
   const filtros = $("#filtros");
   const selMarca = $("#f-marca");
-  [...new Set(APARELHOS.map((a) => a.marca))].sort().forEach((m) => selMarca.add(new Option(m, m)));
-
   const normal = (t) => t.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  let erroBanco = false;
   function render() {
     const f = Object.fromEntries(new FormData(filtros));
     const busca = normal(f.busca || "");
-    const itens = APARELHOS.filter((a) =>
+    const itens = aparelhos.filter((a) =>
       (f.cond === "todos" || (f.cond === "cliente" ? a.origem === "cliente" : a.condicao === f.cond)) &&
       (!f.tipo || a.tipo === f.tipo) &&
       (!f.marca || a.marca === f.marca) &&
       (!busca || normal([a.marca, a.modelo, ...a.especialidades].join(" ")).includes(busca))
     );
     lista.innerHTML = itens.length ? itens.map(cartaoAparelho).join("") :
-      `<li class="vazio">Nenhum aparelho com esses filtros. <a href="${linkWA("Olá! Procuro um aparelho de ultrassom que não encontrei no site.")}" data-tipo="procura aparelho" target="_blank" rel="noopener">Diga o que procura</a> e buscamos para você.</li>`;
+      `<li class="vazio">${erroBanco ? "Não foi possível carregar a vitrine agora. " : aparelhos.length ? "Nenhum aparelho com esses filtros. " : "Novos aparelhos em breve. "}<a href="${linkWA("Olá! Procuro um aparelho de ultrassom que não encontrei no site.")}" data-tipo="procura aparelho" target="_blank" rel="noopener">Diga o que procura</a> e buscamos para você.</li>`;
     $("#contagem").textContent = `${itens.length} ${itens.length === 1 ? "aparelho encontrado" : "aparelhos encontrados"}`;
   }
   filtros.addEventListener("input", render);
   filtros.addEventListener("submit", (e) => e.preventDefault());
-  render();
 
   const dlg = $("#dlgAparelho");
   iniciarDialogo(dlg);
   lista.addEventListener("click", (e) => {
     const b = e.target.closest("[data-ver]");
     if (!b) return;
-    const a = APARELHOS.find((x) => x.id === +b.dataset.ver);
-    const ref = `${a.marca} ${a.modelo} (${a.ano}) — cód. ${a.id}`;
+    const a = aparelhos.find((x) => String(x.id) === b.dataset.ver);
+    if (!a) return;
+    const ref = `${a.marca} ${a.modelo}${a.ano ? ` (${a.ano})` : ""} — cód. ${a.id}`;
     const nomeAp = `${a.marca} ${a.modelo}`;
+    const galeria = a.fotos?.length > 1
+      ? `<div class="galeria">${a.fotos.map((u, i) => `<button type="button" data-foto="${esc(u)}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
+    const linha = (rot, val) => (val ? `<dt>${rot}</dt><dd>${val}</dd>` : "");
     $("#dlgApConteudo").innerHTML = `
       <header class="dlg-cab"><div><p class="ap-marca">${esc(a.marca)} · ${a.condicao === "novo" ? "Novo" : "Usado"}${a.origem === "cliente" ? " · Anúncio de cliente" : ""}</p>
       <h2 id="dlgApTitulo">${esc(a.modelo)}</h2></div><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></header>
       <div class="dlg-img">${midiaAparelho(a, false)}</div>
+      ${galeria}
       ${a.credito ? `<p class="mini">Foto ilustrativa: ${esc(a.credito)}</p>` : ""}
-      <p>${esc(a.descricao)}</p>
+      ${a.descricao ? `<p>${esc(a.descricao)}</p>` : ""}
       <dl class="ficha">
-        <dt>Preço</dt><dd>${a.preco ? brl(a.preco) : "Sob consulta"}</dd>
-        <dt>Ano</dt><dd>${a.ano}</dd>
-        <dt>Tipo</dt><dd>${a.tipo === "portatil" ? "Portátil" : "Fixo (carrinho)"}</dd>
-        <dt>Especialidades</dt><dd>${a.especialidades.map(esc).join(", ")}</dd>
-        <dt>Transdutores</dt><dd>${a.transdutores.map(esc).join(", ")}</dd>
-        <dt>Garantia</dt><dd>${esc(a.garantia)}</dd>
+        ${linha("Preço", a.preco ? brl(a.preco) : "Sob consulta")}
+        ${linha("Ano", a.ano)}
+        ${linha("Tipo", a.tipo === "portatil" ? "Portátil" : "Fixo (carrinho)")}
+        ${linha("Cidade", a.cidade && esc(a.cidade))}
+        ${linha("Especialidades", a.especialidades.map(esc).join(", "))}
+        ${linha("Transdutores", a.transdutores.map(esc).join(", "))}
+        ${linha("Garantia", a.garantia && esc(a.garantia))}
       </dl>
       <div class="dlg-acoes">
         <a class="btn btn-pri" data-tipo="compra de aparelho" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Tenho interesse no ${ref}. Ainda está disponível?`)}">Tenho interesse</a>
@@ -383,6 +411,22 @@ function iniciarVitrine() {
     dlg.showModal();
     rastrear("interesse", { item: nomeAp });
   });
+  // troca a foto principal ao clicar numa miniatura
+  $("#dlgApConteudo").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-foto]");
+    if (!b) return;
+    $("#dlgApConteudo .dlg-img img").src = b.dataset.foto;
+    $$("#dlgApConteudo [data-foto]").forEach((x) => x.toggleAttribute("aria-current", x === b));
+  });
+
+  if (temBanco) {
+    lista.innerHTML = `<li class="vazio">Carregando aparelhos…</li>`;
+    try {
+      aparelhos = (await api("anuncios?select=*&status=eq.aprovado&order=origem.asc,criado_em.desc")).map(doBanco);
+    } catch { erroBanco = true; }
+  }
+  [...new Set(aparelhos.map((a) => a.marca))].sort().forEach((m) => selMarca.add(new Option(m, m)));
+  render();
 }
 
 /* ============ Anunciar aparelho ============ */
@@ -392,8 +436,10 @@ function iniciarAnuncio() {
   iniciarDialogo(dlg);
   iniciarValidacao(form);
   $$("#abrirAnunciar, [data-anunciar]").forEach((b) => b.addEventListener("click", () => {
-    dlg.showModal();
     rastrear("interesse", { item: "Anunciar aparelho" });
+    // com o banco ligado, o cliente anuncia pela área restrita (com fotos e aprovação)
+    if (temBanco) location.href = "painel.html?anunciar=1";
+    else dlg.showModal();
   }));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -433,22 +479,58 @@ const ETAPAS = ["Recebido", "Em análise", "Orçamento enviado", "Em reparo", "P
 function iniciarOS() {
   const form = $("#formOS");
   const res = $("#osResultado");
-  form.addEventListener("submit", (e) => {
+  const fim = $("#os-fim");
+  fim.addEventListener("input", () => { fim.value = fim.value.replace(/\D/g, "").slice(0, 4); });
+  if (temBanco) $("#osDemo").hidden = true;
+  const dataBR = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join("/") : "");
+  const brl2 = (v) => Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const num = $("#os-num").value.trim().replace(/\D/g, "");
-    const os = ORDENS_DEMO[num];
+    if (!form.reportValidity()) return;
+    const num = $("#os-num").value.replace(/\D/g, "");
+    const final = fim.value.replace(/\D/g, "");
+    const botao = $("[type=submit]", form);
     rastrear("interesse", { item: "Consulta de OS" });
+
+    let os = null;
+    if (temBanco) {
+      botao.disabled = true;
+      res.innerHTML = `<p class="vazio">Consultando…</p>`;
+      try {
+        os = await api("rpc/consultar_os", { method: "POST", body: JSON.stringify({ p_numero: +num, p_final: final }) });
+      } catch {
+        res.innerHTML = `<h3>Não foi possível consultar agora</h3><p>Tente de novo em instantes ou <a data-tipo="ordem de serviço" target="_blank" rel="noopener" href="${linkWA(`Olá! Quero saber o andamento da OS ${num}.`)}">fale conosco pelo WhatsApp</a>.</p>`;
+        return;
+      } finally { botao.disabled = false; }
+    } else if (ORDENS_DEMO[num]) {
+      const d = ORDENS_DEMO[num];
+      os = { numero: num, aparelho: d.aparelho, etapa: d.etapa, observacao: d.obs, atualizado: d.atualizado, historico: [] };
+    }
+
     if (!os) {
-      res.innerHTML = `<h3>OS ${esc(num || "—")} não encontrada</h3><p>Confira o número no comprovante ou <a data-tipo="ordem de serviço" target="_blank" rel="noopener" href="${linkWA(`Olá! Quero saber o andamento da OS ${num}.`)}">fale conosco pelo WhatsApp</a>.</p>`;
+      res.innerHTML = `<h3>OS ${esc(num || "—")} não encontrada</h3><p>Confira o número no comprovante e os 4 últimos dígitos do telefone informado na abertura, ou <a data-tipo="ordem de serviço" target="_blank" rel="noopener" href="${linkWA(`Olá! Quero saber o andamento da OS ${num}.`)}">fale conosco pelo WhatsApp</a>.</p>`;
       return;
     }
+    const atualizado = os.atualizado || (os.atualizado_em ? new Date(os.atualizado_em).toLocaleDateString("pt-BR") : "");
+    const linha = (rot, val) => (val ? `<dt>${rot}</dt><dd>${val}</dd>` : "");
     res.innerHTML = `
-      <p class="ap-marca">OS ${esc(num)} · atualizado em ${esc(os.atualizado)}</p>
+      <p class="ap-marca">OS ${esc(os.numero)}${atualizado ? ` · atualizado em ${esc(atualizado)}` : ""}</p>
       <h3>${esc(os.aparelho)}</h3>
       <ol class="linha-tempo">${ETAPAS.map((t, i) =>
         `<li class="${i < os.etapa ? "feito" : i === os.etapa ? "feito atual" : ""}"${i === os.etapa ? ' aria-current="step"' : ""}>${t}</li>`).join("")}</ol>
-      <p>${esc(os.obs)}</p>
-      <a class="btn btn-sec" data-tipo="ordem de serviço" target="_blank" rel="noopener" href="${linkWA(`Olá! Sobre a OS ${num} (${os.aparelho}): `)}">Falar sobre esta OS</a>`;
+      ${os.observacao ? `<p>${esc(os.observacao)}</p>` : ""}
+      <dl class="ficha">
+        ${linha("Serviço", os.servico && esc(os.servico))}
+        ${linha("Nº de série", os.numero_serie && esc(os.numero_serie))}
+        ${linha("Abertura", dataBR(os.data_abertura))}
+        ${os.etapa === 4 ? linha("Concluída em", dataBR(os.data_conclusao)) : linha("Previsão de conclusão", dataBR(os.previsao_conclusao))}
+        ${linha("Técnico", os.tecnico && esc(os.tecnico))}
+        ${linha("Orçamento", os.valor_orcamento != null ? brl2(os.valor_orcamento) : "")}
+      </dl>
+      ${os.historico?.length ? `<details><summary>Histórico de atualizações</summary><ol class="os-hist">${os.historico.map((h) =>
+        `<li><b>${ETAPAS[h.etapa]}</b> · ${new Date(h.em).toLocaleDateString("pt-BR")}${h.comentario ? ` — ${esc(h.comentario)}` : ""}</li>`).join("")}</ol></details>` : ""}
+      <a class="btn btn-sec" data-tipo="ordem de serviço" target="_blank" rel="noopener" href="${linkWA(`Olá! Sobre a OS ${os.numero} (${os.aparelho}): `)}">Falar sobre esta OS</a>`;
   });
 }
 

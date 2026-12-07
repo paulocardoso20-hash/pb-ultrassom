@@ -299,6 +299,17 @@ input:focus, select:focus, textarea:focus { background: var(--fundo); border-col
 .os-form label { font-weight: 600; }
 .linha { display: flex; gap: 10px; margin-top: 6px; }
 .linha input { flex: 1; }
+.os-campos { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; }
+.os-campos label { display: block; margin-bottom: 6px; font-size: .9rem; }
+@media (max-width: 560px) { .os-campos { grid-template-columns: 1fr 1fr; } .os-campos .btn { grid-column: 1 / -1; } }
+.os-hist { margin: 14px 0 0; padding-left: 1.2em; font-size: .9rem; color: var(--texto-2); display: grid; gap: 6px; }
+.os-hist b { color: var(--texto); }
+.os-res details { margin: 0 0 16px; }
+.os-res summary { cursor: pointer; font-weight: 600; color: var(--marca); }
+.galeria { display: flex; gap: 8px; overflow-x: auto; margin: -4px 0 12px; }
+.galeria button { flex: none; width: 72px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--fundo-suave); }
+.galeria button[aria-current] { border-color: var(--marca); }
+.galeria img { width: 100%; height: 100%; object-fit: cover; }
 .os-res { padding: 26px; min-height: 220px; }
 .os-res h3 { margin-bottom: .2em; }
 .linha-tempo { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 0; }
