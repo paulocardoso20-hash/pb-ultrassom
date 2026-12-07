@@ -159,10 +159,49 @@
                 <p class="erro">Informe um telefone com DDD.</p>
               </div>
             </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Endereço do atendimento</legend>
+            <div class="duas">
+              <div class="campo">
+                <label for="ag-cep">CEP</label>
+                <input id="ag-cep" name="cep" required inputmode="numeric" autocomplete="postal-code" pattern="\d{5}-\d{3}" maxlength="9" placeholder="00000-000">
+                <p class="erro">Informe um CEP com 8 números.</p>
+                <p class="mini cep-status" id="cep-status" aria-live="polite">Digite o CEP e o endereço se preenche sozinho.</p>
+              </div>
+              <div class="campo">
+                <label for="ag-num">Número</label>
+                <input id="ag-num" name="numero" required>
+                <p class="erro">Informe o número (ou "s/n").</p>
+              </div>
+            </div>
             <div class="campo">
-              <label for="ag-end">Endereço do atendimento</label>
-              <input id="ag-end" name="endereco" required autocomplete="street-address">
-              <p class="erro">Informe o endereço.</p>
+              <label for="ag-rua">Rua / Avenida</label>
+              <input id="ag-rua" name="rua" required autocomplete="address-line1">
+              <p class="erro">Informe a rua.</p>
+            </div>
+            <div class="duas">
+              <div class="campo">
+                <label for="ag-comp">Complemento</label>
+                <input id="ag-comp" name="complemento" autocomplete="address-line2" placeholder="Sala, andar… (opcional)">
+              </div>
+              <div class="campo">
+                <label for="ag-bairro">Bairro</label>
+                <input id="ag-bairro" name="bairro" autocomplete="address-level3">
+              </div>
+            </div>
+            <div class="cid-uf">
+              <div class="campo">
+                <label for="ag-cid">Cidade</label>
+                <input id="ag-cid" name="cidade" required autocomplete="address-level2">
+                <p class="erro">Informe a cidade.</p>
+              </div>
+              <div class="campo">
+                <label for="ag-uf">UF</label>
+                <input id="ag-uf" name="uf" required autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}">
+                <p class="erro">UF com 2 letras.</p>
+              </div>
             </div>
           </fieldset>
 

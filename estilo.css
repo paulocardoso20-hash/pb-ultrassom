@@ -205,6 +205,13 @@ img, svg { display: block; max-width: 100%; }
 .campo { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
 .campo label, .rot { font-weight: 600; font-size: .9rem; }
 .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.cid-uf { display: grid; grid-template-columns: 1fr 88px; gap: 0 14px; }
+#ag-uf { text-transform: uppercase; }
+.cep-status.ok { color: var(--ok); }
+.cep-status.aviso-cep { color: var(--erro); }
+.cep-status.buscando::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .4em; vertical-align: -.1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: gira .7s linear infinite; }
+@keyframes gira { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .cep-status.buscando::before { animation: none; } }
 input:not([type=radio], [type=checkbox]), select, textarea {
   font: inherit; color: var(--texto); background: var(--fundo-suave);
   border: 1.5px solid var(--borda); border-radius: 12px; padding: .65em .9em; min-height: 48px; width: 100%;

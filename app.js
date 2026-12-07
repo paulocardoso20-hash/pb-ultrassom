@@ -217,6 +217,39 @@ function validar(form) {
   return ok;
 }
 
+/* ============ CEP → endereço (ViaCEP, gratuito e sem cadastro) ============ */
+function iniciarCEP() {
+  const cep = $("#ag-cep");
+  const status = $("#cep-status");
+  const campos = { logradouro: $("#ag-rua"), bairro: $("#ag-bairro"), localidade: $("#ag-cid"), uf: $("#ag-uf") };
+  const padrao = status.textContent;
+  let ultimo = "";
+  const aviso = (txt, cls = "") => { status.textContent = txt; status.className = `mini cep-status ${cls}`; };
+
+  cep.addEventListener("input", async () => {
+    // máscara 00000-000
+    const n = cep.value.replace(/\D/g, "").slice(0, 8);
+    cep.value = n.length > 5 ? `${n.slice(0, 5)}-${n.slice(5)}` : n;
+    if (n.length < 8) { ultimo = ""; if (!n) aviso(padrao); return; }
+    if (n === ultimo) return;
+    ultimo = n;
+    aviso("Buscando endereço…", "buscando");
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${n}/json/`);
+      const d = await r.json();
+      if (n !== ultimo) return;                 // o CEP mudou enquanto buscava
+      if (!r.ok || d.erro) { aviso("CEP não encontrado. Confira ou preencha o endereço abaixo.", "aviso-cep"); return; }
+      for (const [k, el] of Object.entries(campos)) {
+        if (d[k]) { el.value = d[k]; el.dataset.tocado = "1"; sincronizar(el); }
+      }
+      aviso(`${d.localidade}/${d.uf} ✓`, "ok");
+      (d.logradouro ? $("#ag-num") : $("#ag-rua")).focus();
+    } catch {
+      if (n === ultimo) aviso("Sem conexão para buscar o CEP. Preencha o endereço abaixo.", "aviso-cep");
+    }
+  });
+}
+
 /* ============ Agendamento ============ */
 function iniciarAgenda() {
   const form = $("#formAgenda");
@@ -228,6 +261,7 @@ function iniciarAgenda() {
     data.setCustomValidity(d && d.getUTCDay() === 0 ? "Não atendemos aos domingos." : "");
   });
   iniciarValidacao(form);
+  iniciarCEP();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -239,7 +273,8 @@ function iniciarAgenda() {
       ``,
       `👤 ${f.nome}${f.local ? ` (${f.local})` : ""}`,
       `📞 ${f.tel}`,
-      `📍 ${f.endereco}`,
+      `📍 ${f.rua}, ${f.numero}${f.complemento ? " – " + f.complemento : ""}`,
+      `     ${f.bairro ? f.bairro + ", " : ""}${f.cidade}/${f.uf.toUpperCase()} – CEP ${f.cep}`,
       ``,
       `🩻 Aparelho: ${f.marca}${f.modelo ? " " + f.modelo : ""}`,
       `🔧 Serviço: ${f.servico}`,
