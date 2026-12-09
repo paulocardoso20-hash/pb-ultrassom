@@ -110,6 +110,7 @@
         <button type="button" data-aba="meus">Meus anúncios</button>
         <button type="button" data-aba="cadastro">Meu cadastro</button>
         <button type="button" data-aba="usuarios">Usuários</button>
+        <button type="button" data-aba="excluir">Excluir OS</button>
       </nav>
 
       <p class="pn-alerta" id="avisoCadastro" hidden>Complete o cadastro da clínica (aba “Meu cadastro”) para anunciar aparelhos e pedir laudos.</p>
@@ -190,6 +191,18 @@
           <tbody id="listaUsuarios"></tbody>
         </table></div>
       </div>
+
+      <!-- Excluir OS (ADM) -->
+      <div class="pn-aba" id="aba-excluir" hidden>
+        <p class="mini pn-dica">Excluir apaga a OS, todo o histórico e o PDF do laudo, e <b>não pode ser desfeito</b>. Para só encerrar um serviço, mude a etapa para “Pronto para entrega” na aba Ordens de serviço.</p>
+        <div class="pn-barra">
+          <input type="search" id="exBusca" placeholder="Buscar nº, cliente, aparelho ou série" aria-label="Buscar OS para excluir">
+        </div>
+        <div class="pn-tabela-wrap"><table class="pn-tabela">
+          <thead><tr><th>OS</th><th>Cliente</th><th>Aparelho</th><th>Etapa</th><th><span class="sr">Ação</span></th></tr></thead>
+          <tbody id="listaExcluir"></tbody>
+        </table></div>
+      </div>
     </section>
   </main>
 
@@ -264,7 +277,6 @@
       <div class="dlg-acoes">
         <button class="btn btn-pri" type="submit">Salvar</button>
         <a class="btn btn-sec" id="osAvisar" hidden target="_blank" rel="noopener">Enviar ao cliente pelo WhatsApp</a>
-        <button class="btn pn-perigo" type="button" id="osExcluir" hidden>Excluir OS</button>
       </div>
     </form>
   </dialog>
@@ -352,5 +364,6 @@
 
   <datalist id="marcas"><option>GE</option><option>Philips</option><option>Samsung</option><option>Mindray</option><option>Canon/Toshiba</option><option>Esaote</option><option>SonoScape</option><option>Siemens</option><option>Chison</option></datalist>
   <div class="sr" id="avisos" aria-live="assertive"></div>
+  <div class="pn-toast" id="toast" role="status" hidden></div>
 </body>
 </html>

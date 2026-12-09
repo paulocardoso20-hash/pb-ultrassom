@@ -60,6 +60,15 @@ const urlFoto = (c) => fotoDoSite(c) ? c : `${SUPABASE.url}/storage/v1/object/pu
 
 /* ============ Mensagens ============ */
 function avisar(txt) { $("#avisos").textContent = txt; }
+// aviso visível que some sozinho (ex.: "OS 12 salva.")
+let toastTimer;
+function toast(txt) {
+  const t = $("#toast");
+  t.textContent = txt;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+}
 function msg(form, txt, tipo = "erro") {
   const p = $(".pn-msg", form);
   p.textContent = txt;
@@ -406,7 +415,7 @@ async function entrarAgora() {
 
   const vis = {
     os: ehEquipe(), minhasos: ehClinica() && !aguardandoTecnico(), anuncios: ehAdmin(),
-    meus: !ehAdmin() && !aguardandoTecnico(), cadastro: ehClinica() && !aguardandoTecnico(), usuarios: ehAdmin(),
+    meus: !ehAdmin() && !aguardandoTecnico(), cadastro: ehClinica() && !aguardandoTecnico(), usuarios: ehAdmin(), excluir: ehAdmin(),
   };
   $$(".pn-abas [data-aba]").forEach((b) => { b.hidden = !vis[b.dataset.aba]; });
   mostrarTela("telaApp");
@@ -454,6 +463,7 @@ async function abrirAba(aba) {
   if (aba === "anuncios" || aba === "meus") await carregarAnuncios(aba);
   if (aba === "cadastro") await carregarCadastro();
   if (aba === "usuarios") await carregarUsuarios();
+  if (aba === "excluir") await carregarExcluir();
 }
 
 /* ============ Ordens de serviço (ADM e técnicos) ============ */
@@ -644,26 +654,59 @@ function iniciarOS() {
         if (data.laudo_pdf) await sb.storage.from("laudos").remove([data.laudo_pdf]);
         pdfNovo = null;
       }
-      avisar(num ? `OS ${num} atualizada.` : `OS ${data.numero} criada.`);
+      // salvou: fecha a janela e avisa na tela
+      dlg.close();
+      const txt = num ? `OS ${num} salva.` : `OS ${data.numero} criada. Para mandar o número ao cliente, abra a OS e toque em “Enviar ao cliente pelo WhatsApp”.`;
+      avisar(txt);
+      toast(txt);
       await carregarOS();
-      abrirOS(ordens.find((o) => o.numero === data.numero), num ? "Alterações salvas." : `OS ${data.numero} criada. Envie o número ao cliente pelo WhatsApp.`);
     } catch (err) {
       msg(form, traduzErro(err));
     } finally {
       ocupado(b, false);
     }
   });
+}
 
-  $("#osExcluir").addEventListener("click", async () => {
-    const num = form.dataset.numero;
-    if (!num || !confirm(`Excluir a OS ${num} e todo o histórico dela? Isso não pode ser desfeito.`)) return;
-    const o = ordens.find((x) => x.numero === +num);
+/* ============ Excluir OS (ADM) — fica numa aba separada para não apagar sem querer ============ */
+function renderExcluir() {
+  const normal = (t) => String(t || "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const busca = normal($("#exBusca").value.trim());
+  const itens = ordens.filter((o) => !busca ||
+    normal([o.numero, o.cliente_nome, o.clinica, o.marca, o.modelo, o.numero_serie].join(" ")).includes(busca));
+  $("#listaExcluir").innerHTML = itens.length ? itens.map((o) => `<tr>
+      <td><b>${o.numero}</b><br><small>${dataBR(o.data_abertura)}</small></td>
+      <td>${esc(o.cliente_nome)}${o.clinica ? `<br><small>${esc(o.clinica)}</small>` : ""}</td>
+      <td>${esc(o.marca)} ${esc(o.modelo || "")}${o.numero_serie ? `<br><small>Série ${esc(o.numero_serie)}</small>` : ""}</td>
+      <td><span class="pn-etapa" data-e="${o.etapa}">${ETAPAS[o.etapa]}</span></td>
+      <td><button class="btn pn-perigo" type="button" data-excluir="${o.numero}">Excluir</button></td>
+    </tr>`).join("")
+    : `<tr><td colspan="5" class="pn-vazio">${ordens.length ? "Nenhuma OS encontrada." : "Nenhuma ordem de serviço."}</td></tr>`;
+}
+async function carregarExcluir() {
+  $("#listaExcluir").innerHTML = `<tr><td colspan="5" class="pn-vazio">Carregando…</td></tr>`;
+  const { data, error } = await sb.from("ordens").select("*").order("numero", { ascending: false });
+  if (error) { $("#listaExcluir").innerHTML = `<tr><td colspan="5" class="pn-vazio">${esc(traduzErro(error))}</td></tr>`; return; }
+  ordens = data || [];
+  renderExcluir();
+}
+function iniciarExcluir() {
+  $("#exBusca").addEventListener("input", renderExcluir);
+  $("#listaExcluir").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-excluir]");
+    if (!b) return;
+    const num = +b.dataset.excluir;
+    const o = ordens.find((x) => x.numero === num);
+    if (!confirm(`Excluir a OS ${num} (${o?.cliente_nome || ""} – ${o?.marca || ""} ${o?.modelo || ""}) e todo o histórico dela?
+
+Isso não pode ser desfeito.`)) return;
+    ocupado(b, true, "Excluindo…");
     const { error } = await sb.from("ordens").delete().eq("numero", num);
-    if (error) return msg(form, traduzErro(error));
+    if (error) { ocupado(b, false); return toast(traduzErro(error)); }
     if (o?.laudo_pdf) await sb.storage.from("laudos").remove([o.laudo_pdf]);
-    dlg.close();
     avisar(`OS ${num} excluída.`);
-    await carregarOS();
+    toast(`OS ${num} excluída.`);
+    await carregarExcluir();
   });
 }
 
@@ -693,7 +736,6 @@ async function abrirOS(o, aviso = "") {
   const pedido = $("#osPedido");
   pedido.hidden = !o?.solicitado_pela_clinica;
   if (o?.solicitado_pela_clinica) pedido.textContent = `Pedido feito pela clínica pelo painel em ${dataBR(o.data_abertura)}${o.data_desejada ? ` · data desejada: ${dataBR(o.data_desejada)}` : ""}.`;
-  $("#osExcluir").hidden = !(o && ehAdmin());
 
   const avisarBtn = $("#osAvisar");
   avisarBtn.hidden = !o;
@@ -1160,6 +1202,7 @@ async function iniciar() {
   sb = window.supabase.createClient(SUPABASE.url, SUPABASE.chave);
   iniciarLogin();
   iniciarOS();
+  iniciarExcluir();
   iniciarMinhasOS();
   iniciarCadastro();
   iniciarAnuncios();
