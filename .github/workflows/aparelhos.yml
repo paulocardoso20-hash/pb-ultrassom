@@ -1,0 +1,48 @@
+# Atualiza as páginas de cada aparelho (pasta aparelhos/) e o sitemap.xml
+# a partir da vitrine do banco. Gratuito: repositório público no GitHub.
+# Também dá para rodar na hora: aba Actions → "Páginas dos aparelhos" → Run workflow.
+name: Páginas dos aparelhos
+
+on:
+  schedule:
+    - cron: "17 9-23/2 * * *"   # a cada 2 horas, das 6h às 20h (horário de Brasília)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [aparelho.html, aparelho-modelo.js, dados.js, scripts/gerar-aparelhos.js]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paginas-aparelhos
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar páginas
+        run: node scripts/gerar-aparelhos.js
+      - name: Publicar se algo mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A aparelhos sitemap.xml
+          # só a data do sitemap mudou? não precisa publicar
+          if git diff --cached --quiet -- aparelhos && [ "$(git diff --cached --numstat -- sitemap.xml | awk '{print $1}')" = "1" ]; then
+            echo "Nenhum aparelho mudou."; exit 0
+          fi
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza páginas dos aparelhos"
+          git push
+          # garante que o GitHub Pages publique a nova versão
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true

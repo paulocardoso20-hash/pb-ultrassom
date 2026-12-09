@@ -13,6 +13,8 @@ const EMPRESA = {
   // Contador de acessos gratuito (goatcounter.com). Coloque aqui o código
   // escolhido no cadastro, ex.: "pbultrassom" → painel em pbultrassom.goatcounter.com
   goatcounter: "paulocardoso20",
+  // endereço público do site (usado nos links das páginas de aparelho e no sitemap)
+  site: "https://paulocardoso20-hash.github.io/pb-ultrassom/",
 };
 
 // Banco de dados e login (supabase.com → Project Settings → API).

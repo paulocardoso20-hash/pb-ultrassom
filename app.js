@@ -298,13 +298,37 @@ function iniciarAgenda() {
       ``,
       `📅 Preferência: ${dataBR}, ${f.periodo.toLowerCase()}`,
     ].filter((l) => l !== null).join("\n");
-    abrirWA(msg, "agendamento", f.servico);
+    abrirWA(msg, "agendamento", f.servico);   // primeiro o WhatsApp (o navegador bloqueia janela aberta depois de espera)
+    salvarAgendamento(f);
   });
   form.addEventListener("focusin", () => rastrear("interesse", { item: "Formulário de agendamento" }), { once: true });
 }
 
 /* ============ Banco de dados (Supabase) — só se configurado em dados.js ============ */
 const temBanco = !!(SUPABASE.url && SUPABASE.chave);
+
+// Guarda cada pedido de visita na tabela "agendamentos" (o visitante só consegue inserir).
+// Roda em segundo plano: se o banco falhar, o pedido pelo WhatsApp já foi aberto do mesmo jeito.
+function salvarAgendamento(f) {
+  if (!temBanco) return;
+  const p = new URLSearchParams(location.search);
+  const vazio = (v) => (String(v ?? "").trim() || null);
+  const linha = {
+    nome: f.nome.trim(), local: vazio(f.local), telefone: f.tel,
+    cep: vazio(f.cep), rua: f.rua.trim(), numero: f.numero.trim(), complemento: vazio(f.complemento),
+    bairro: vazio(f.bairro), cidade: f.cidade.trim(), uf: f.uf.trim().toUpperCase(),
+    marca: f.marca, modelo: vazio(f.modelo), servico: f.servico, descricao: vazio(f.descricao),
+    data_preferida: f.data, periodo: f.periodo, urgente: !!f.urgente,
+    origem: vazio(p.get("origem") || p.get("utm_source") || p.get("ref")),
+  };
+  fetch(`${SUPABASE.url}/rest/v1/agendamentos`, {
+    method: "POST",
+    keepalive: true,
+    headers: { apikey: SUPABASE.chave, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify(linha),
+  }).then((r) => { if (!r.ok) console.warn("Agendamento não foi salvo no banco:", r.status); })
+    .catch(() => console.warn("Agendamento não foi salvo no banco (sem conexão)."));
+}
 async function api(caminho, opcoes = {}) {
   const r = await fetch(`${SUPABASE.url}/rest/v1/${caminho}`, {
     ...opcoes,
@@ -334,7 +358,11 @@ function midiaAparelho(a, lazy = true) {
     ? `<img src="${esc(src)}" alt="${esc(a.marca)} ${esc(a.modelo)}" width="800" height="600"${lazy ? ' loading="lazy"' : ""} decoding="async">`
     : svgAparelho(a.tipo);
 }
+// endereço da página do aparelho: a gerada (aparelhos/12-marca-modelo.html) quando há banco;
+// se ela ainda não existir (anúncio aprovado há pouco), a 404 leva para aparelho.html?id=12
+let caminhoAparelho = (a) => `aparelho.html?id=${encodeURIComponent(a.id)}`;
 function cartaoAparelho(a) {
+  const href = esc(caminhoAparelho(a));
   const tags = [
     `<span class="tag ${a.condicao === "novo" ? "tag-novo" : ""}">${a.condicao === "novo" ? "Novo" : "Usado"}</span>`,
     a.origem === "cliente" ? `<span class="tag tag-cli">Anúncio de clínica</span>` : "",
@@ -344,11 +372,11 @@ function cartaoAparelho(a) {
     <div class="ap-img">${midiaAparelho(a)}<div class="tags">${tags}</div></div>
     <div class="ap-corpo">
       <p class="ap-marca">${[esc(a.marca), a.ano, a.cidade && esc(a.cidade)].filter(Boolean).join(" · ")}</p>
-      <h3>${esc(a.modelo)}</h3>
+      <h3><a href="${href}">${esc(a.modelo)}</a></h3>
       <p class="ap-esp">${a.especialidades.map(esc).join(" · ")}</p>
       <div class="ap-rodape">
         <p class="preco">Sob consulta<small>${a.origem === "cliente" ? "anúncio de clínica" : "nota fiscal e garantia"}</small></p>
-        <button class="btn btn-sec" type="button" data-ver="${a.id}">Ver detalhes</button>
+        <a class="btn btn-sec" href="${href}" aria-label="Ver detalhes do ${esc(a.marca)} ${esc(a.modelo)}">Ver detalhes</a>
       </div>
     </div>
   </li>`;
@@ -376,52 +404,10 @@ async function iniciarVitrine() {
   filtros.addEventListener("input", render);
   filtros.addEventListener("submit", (e) => e.preventDefault());
 
-  const dlg = $("#dlgAparelho");
-  iniciarDialogo(dlg);
-  lista.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ver]");
-    if (!b) return;
-    const a = aparelhos.find((x) => String(x.id) === b.dataset.ver);
-    if (!a) return;
-    const ref = `${a.marca} ${a.modelo}${a.ano ? ` (${a.ano})` : ""} — cód. ${a.id}`;
-    const nomeAp = `${a.marca} ${a.modelo}`;
-    const galeria = a.fotos?.length > 1
-      ? `<div class="galeria">${a.fotos.map((u, i) => `<button type="button" data-foto="${esc(u)}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}><img src="${esc(u)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
-    const linha = (rot, val) => (val ? `<dt>${rot}</dt><dd>${val}</dd>` : "");
-    $("#dlgApConteudo").innerHTML = `
-      <header class="dlg-cab"><div><p class="ap-marca">${esc(a.marca)} · ${a.condicao === "novo" ? "Novo" : "Usado"}${a.origem === "cliente" ? " · Anúncio de clínica" : ""}</p>
-      <h2 id="dlgApTitulo">${esc(a.modelo)}</h2></div><button class="fechar" type="button" data-fechar aria-label="Fechar">×</button></header>
-      <div class="dlg-img">${midiaAparelho(a, false)}</div>
-      ${galeria}
-      ${a.credito ? `<p class="mini">Foto ilustrativa: ${esc(a.credito)}</p>` : ""}
-      ${a.descricao ? `<p>${esc(a.descricao)}</p>` : ""}
-      <dl class="ficha">
-        ${linha("Preço", "Sob consulta — fale conosco pelo WhatsApp")}
-        ${linha("Ano", a.ano)}
-        ${linha("Tipo", a.tipo === "portatil" ? "Portátil" : "Fixo (carrinho)")}
-        ${linha("Cidade", a.cidade && esc(a.cidade))}
-        ${linha("Especialidades", a.especialidades.map(esc).join(", "))}
-        ${linha("Transdutores", a.transdutores.map(esc).join(", "))}
-        ${linha("Garantia", a.garantia && esc(a.garantia))}
-      </dl>
-      <div class="dlg-acoes">
-        <a class="btn btn-pri" data-tipo="compra de aparelho" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Tenho interesse no ${ref}. Ainda está disponível? Qual o valor?`)}">Tenho interesse</a>
-        ${a.origem === "cliente" ? `<a class="btn btn-sec" data-tipo="vistoria" data-item="${esc(nomeAp)}" target="_blank" rel="noopener" href="${linkWA(`Olá! Quero agendar uma vistoria técnica do ${ref} antes de comprar.`)}">Pedir vistoria técnica</a>` : ""}
-      </div>`;
-    dlg.showModal();
-    rastrear("interesse", { item: nomeAp });
-  });
-  // troca a foto principal ao clicar numa miniatura
-  $("#dlgApConteudo").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-foto]");
-    if (!b) return;
-    $("#dlgApConteudo .dlg-img img").src = b.dataset.foto;
-    $$("#dlgApConteudo [data-foto]").forEach((x) => x.toggleAttribute("aria-current", x === b));
-  });
-
   if (temBanco) {
     lista.innerHTML = `<li class="vazio">Carregando aparelhos…</li>`;
     try {
+      ({ caminhoAparelho } = await import("./aparelho-modelo.js"));
       aparelhos = (await api("vitrine?select=*&order=origem.asc,criado_em.desc")).map(doBanco);
     } catch { erroBanco = true; }
   }
