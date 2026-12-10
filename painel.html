@@ -23,6 +23,7 @@
         <img src="img/logo.webp" width="44" height="44" alt="">
         <span>P&amp;B Ultrassom</span>
       </a>
+      <a class="pn-voltar" id="voltarSite" href="index.html">← Voltar ao site</a>
       <div class="pn-quem" id="quem" hidden>
         <span><b id="quemNome"></b><small id="quemPapel"></small></span>
         <button class="btn btn-sec" type="button" id="sair">Sair</button>
@@ -50,8 +51,16 @@
           <li><b>Técnicos:</b> atualize o andamento das ordens de serviço e dos laudos.</li>
           <li><b>Administração:</b> confira e aprove tudo em um só lugar.</li>
         </ul>
+        <div class="pn-sem-conta">
+          <p><b>Só quer consertar um aparelho?</b> Não precisa de conta.</p>
+          <p><a href="index.html#agendar">Agendar visita</a> · <a href="index.html#os">Consultar OS</a></p>
+        </div>
       </div>
       <div class="cartao pn-cartao">
+        <div class="pn-vindo" id="avisoAnunciar" hidden>
+          <p><b>Para anunciar seu aparelho</b>, crie sua conta grátis de clínica (leva 1 minuto) ou entre, se já tiver conta. O anúncio passa pela nossa aprovação antes de aparecer na vitrine.</p>
+          <p class="pn-vindo-wa">Prefere não criar conta? <a id="anunciarWA" href="#" target="_blank" rel="noopener">Anuncie pelo WhatsApp</a></p>
+        </div>
         <div class="pn-abas-login" role="tablist" aria-label="Acesso">
           <button type="button" role="tab" id="tabEntrar" aria-selected="true" aria-controls="formEntrar">Entrar</button>
           <button type="button" role="tab" id="tabCriar" aria-selected="false" aria-controls="formCriar">Criar conta</button>

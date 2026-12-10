@@ -35,17 +35,17 @@ const SUPABASE = {
 const APARELHOS = [
   { id: 1, marca: "GE", modelo: "Logiq F8", tipo: "fixo", condicao: "usado", origem: "loja",
     ano: 2020, preco: 98000, especialidades: ["Geral", "Abdômen", "Vascular"],
-    transdutores: ["Convexo C1-5", "Linear 11L", "Endocavitário IC5-9"], garantia: "6 meses",
+    transdutores: ["Convexo C1-5", "Linear 11L", "Endocavitário IC5-9"], garantia: "90 dias",
     descricao: "Revisado em nossa bancada, monitor de 21\" e tela touch. Laudo técnico incluso.",
     foto: "logiq-f8.webp", credito: "Harrison Keely, CC BY 4.0" },
   { id: 2, marca: "GE", modelo: "Logiq E9", tipo: "fixo", condicao: "usado", origem: "loja",
     ano: 2016, preco: 135000, especialidades: ["Geral", "Radiologia", "Elastografia"],
-    transdutores: ["Convexo C1-6", "Linear ML6-15", "Matricial"], garantia: "6 meses",
+    transdutores: ["Convexo C1-6", "Linear ML6-15", "Matricial"], garantia: "90 dias",
     descricao: "Equipamento premium para radiologia, com fusão de imagens. Software atualizado.",
     foto: "logiq-e9.webp", credito: "Cantons-de-l'Est, CC0" },
   { id: 3, marca: "GE", modelo: "Voluson 730 Expert", tipo: "fixo", condicao: "usado", origem: "loja",
     ano: 2012, preco: 69000, especialidades: ["Ginecologia/Obstetrícia", "3D/4D"],
-    transdutores: ["Volumétrico RAB4-8L", "Endocavitário RIC5-9H"], garantia: "6 meses",
+    transdutores: ["Volumétrico RAB4-8L", "Endocavitário RIC5-9H"], garantia: "90 dias",
     descricao: "Clássico da obstetrícia com 4D. Revisão completa de fonte e placas.",
     foto: "voluson-730.webp", credito: "Kitmondo Marketplace, CC BY 2.0" },
   { id: 4, marca: "SonoScape", modelo: "Ultrassom de carrinho", tipo: "fixo", condicao: "usado", origem: "cliente",
@@ -70,8 +70,8 @@ const APARELHOS = [
 
 /* Transdutores e peças */
 const PECAS = [
-  { nome: "Transdutor convexo", uso: "Abdômen, obstetrícia", icone: "convexo", foto: "transdutor-convexo.webp" },
-  { nome: "Transdutor linear", uso: "Vascular, mama, tireoide, MSK", icone: "linear", foto: "transdutor-linear.webp" },
+  { nome: "Transdutor convexo", uso: "Abdômen, obstetrícia", icone: "convexo" },
+  { nome: "Transdutor linear", uso: "Vascular, mama, tireoide, MSK", icone: "linear" },
   { nome: "Transdutor endocavitário", uso: "Transvaginal, transretal", icone: "endo" },
   { nome: "Transdutor setorial", uso: "Ecocardiograma", icone: "setorial" },
   { nome: "Transdutor volumétrico 3D/4D", uso: "Obstetrícia avançada", icone: "convexo" },
@@ -86,10 +86,7 @@ const CREDITOS_FOTOS = [
   ["GE Voluson 730 Expert", "Kitmondo Marketplace", "CC BY 2.0"],
   ["SonoScape", "Erereony", "CC BY 4.0"],
   ["Siemens Acuson Sequoia", "Happi Raphael", "CC BY-SA 4.0"],
-  ["Transdutor convexo", "Harrison Keely", "CC BY 4.0"],
-  ["Transdutor linear", "Drickey (Wikipedia)", "CC BY-SA 2.5"],
   ["Exame e transdutor em uso", "Wake Tech Community College", "CC0"],
-  ["Gestante em exame de ultrassom", "Scott", "CC BY-SA 3.0"],
 ];
 
 /* Ordens de serviço de DEMONSTRAÇÃO (num site real viriam de um sistema).

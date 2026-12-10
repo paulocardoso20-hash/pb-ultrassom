@@ -45,7 +45,7 @@ export function metaAparelho(a, site) {
     `${condicaoTxt(a)}, ${a.tipo === "portatil" ? "portátil" : "fixo"}${a.ano ? `, ano ${a.ano}` : ""}${a.cidade ? `, em ${a.cidade}` : ""}.`,
     a.especialidades.length ? `Indicado para ${a.especialidades.join(", ")}.` : "",
     a.transdutores.length ? `Transdutores: ${a.transdutores.join(", ")}.` : "",
-    a.origem === "cliente" ? "Vistoria técnica P&B disponível." : "Revisado pela P&B Ultrassom, com nota fiscal e garantia.",
+    a.origem === "cliente" ? "Vistoria técnica P&B disponível." : "Revisado pela P&B Ultrassom, com nota fiscal e 90 dias de garantia.",
   ].filter(Boolean).join(" ");
   const descricao = partes.length > 158 ? `${partes.slice(0, 155).replace(/\s+\S*$/, "")}…` : partes;
   const url = `${site}${caminhoAparelho(a)}`;
@@ -91,13 +91,13 @@ export function fichaAparelho(a, empresa) {
   const linha = (rot, val) => (val ? `<dt>${rot}</dt><dd>${val}</dd>` : "");
   const garantia = cliente
     ? (a.quer_vistoria ? "Vistoria técnica P&B já solicitada pelo anunciante" : "Vistoria técnica P&B disponível antes da compra")
-    : (a.condicao === "novo" ? "Garantia de fábrica e nota fiscal" : "Revisado em bancada, com nota fiscal e garantia");
+    : (a.condicao === "novo" ? "Garantia de fábrica e nota fiscal" : "90 dias, com nota fiscal (revisado em bancada)");
   const confianca = cliente
     ? `<li>Anúncio feito por uma clínica e aprovado pela P&amp;B.</li>
        <li>Antes de fechar, nossa equipe pode fazer a <b>vistoria técnica</b> do aparelho.</li>
        <li>Depois da compra, fazemos instalação, manutenção e conserto de transdutores.</li>`
     : `<li>Aparelho <b>testado e revisado em nossa bancada</b>.</li>
-       <li>Venda com <b>nota fiscal e garantia</b>.</li>
+       <li>Venda com <b>nota fiscal e ${a.condicao === "novo" ? "garantia de fábrica" : "90 dias de garantia"}</b>.</li>
        <li>Entrega, instalação e suporte técnico em todo o RS e SC.</li>`;
 
   return `

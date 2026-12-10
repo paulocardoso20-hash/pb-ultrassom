@@ -110,6 +110,7 @@ function svgPeca(tipo) {
 function aplicarEmpresa() {
   $$("[data-empresa]").forEach((el) => { el.textContent = EMPRESA[el.dataset.empresa]; });
   $$("[data-wa]").forEach((a) => { a.href = linkWA(`Olá, ${EMPRESA.nome}! Vim pelo site.`); a.target = "_blank"; a.rel = "noopener"; });
+  $$("[data-servico]").forEach((a) => { a.href = linkWA(`Olá, ${EMPRESA.nome}! Quero um orçamento de ${a.dataset.servico}. Vim pelo site.`); a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-mail]").forEach((a) => { a.href = `mailto:${EMPRESA.email}`; });
   $("#listaCreditos").innerHTML = CREDITOS_FOTOS.map(([o, a, l]) =>
     `<li>${esc(o)}: ${esc(a)} (${esc(l)}), via Wikimedia Commons</li>`).join("");
@@ -277,6 +278,11 @@ function iniciarAgenda() {
   });
   iniciarValidacao(form);
   iniciarCEP();
+  // vindo de um serviço da página de serviços: já deixa o serviço escolhido
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-agendar]");
+    if (a) $("#ag-serv").value = a.dataset.agendar;
+  });
   mascaraTelefone($("#ag-tel"));
 
   form.addEventListener("submit", (e) => {
@@ -345,7 +351,7 @@ const doBanco = (a) => ({
   id: a.id, marca: a.marca, modelo: a.modelo, tipo: a.tipo, condicao: a.condicao, origem: a.origem,
   ano: a.ano, cidade: a.cidade,   // preço nunca vem do banco: na vitrine é sempre "Sob consulta"
   especialidades: separar(a.especialidades), transdutores: separar(a.transdutores),
-  garantia: a.origem === "cliente" ? (a.quer_vistoria ? "Vistoria P&B solicitada pelo anunciante" : "Vistoria P&B disponível") : "Consulte",
+  garantia: a.origem === "cliente" ? (a.quer_vistoria ? "Vistoria P&B solicitada pelo anunciante" : "Vistoria P&B disponível") : (a.condicao === "novo" ? "Garantia de fábrica" : "90 dias"),
   descricao: a.descricao || "", fotos: (a.fotos || []).map(urlFoto),
 });
 
@@ -375,8 +381,11 @@ function cartaoAparelho(a) {
       <h3><a href="${href}">${esc(a.modelo)}</a></h3>
       <p class="ap-esp">${a.especialidades.map(esc).join(" · ")}</p>
       <div class="ap-rodape">
-        <p class="preco">Sob consulta<small>${a.origem === "cliente" ? "anúncio de clínica" : "nota fiscal e garantia"}</small></p>
-        <a class="btn btn-sec" href="${href}" aria-label="Ver detalhes do ${esc(a.marca)} ${esc(a.modelo)}">Ver detalhes</a>
+        <p class="preco">Sob consulta<small>${a.origem === "cliente" ? "anúncio de clínica" : (a.condicao === "novo" ? "nota fiscal e garantia de fábrica" : "nota fiscal e 90 dias de garantia")}</small></p>
+        <div class="ap-botoes">
+          <a class="btn btn-pri" href="${esc(linkWA(`Olá! Tenho interesse no ${a.marca} ${a.modelo}${a.ano ? ` (${a.ano})` : ""} que vi no site: ${EMPRESA.site || ""}${caminhoAparelho(a)}`))}" target="_blank" rel="noopener" data-tipo="interesse aparelho" aria-label="Tenho interesse no ${esc(a.marca)} ${esc(a.modelo)} (abre o WhatsApp)">Tenho interesse</a>
+          <a class="btn btn-sec" href="${href}" aria-label="Ver detalhes do ${esc(a.marca)} ${esc(a.modelo)}">Ver detalhes</a>
+        </div>
       </div>
     </div>
   </li>`;
@@ -417,41 +426,17 @@ async function iniciarVitrine() {
 
 /* ============ Anunciar aparelho ============ */
 function iniciarAnuncio() {
-  const dlg = $("#dlgAnunciar");
-  const form = $("#formAnunciar");
-  iniciarDialogo(dlg);
-  iniciarValidacao(form);
+  // anunciar é pela área restrita: conta de clínica, fotos e aprovação da P&B
   $$("#abrirAnunciar, [data-anunciar]").forEach((b) => b.addEventListener("click", () => {
     rastrear("interesse", { item: "Anunciar aparelho" });
-    // com o banco ligado, o cliente anuncia pela área restrita (com fotos e aprovação)
-    if (temBanco) location.href = "painel.html?anunciar=1";
-    else dlg.showModal();
+    location.href = "painel.html?anunciar=1";
   }));
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!validar(form)) return;
-    const f = Object.fromEntries(new FormData(form));
-    const msg = [
-      `*Quero anunciar meu aparelho no site*`,
-      ``,
-      `👤 ${f.nome} — ${f.cidade}`,
-      `🩻 ${f.marca} ${f.modelo}${f.ano ? ` (${f.ano})` : ""}`,
-      f.transdutores ? `📡 Transdutores: ${f.transdutores}` : null,
-      `💰 Preço pretendido: ${f.preco ? "R$ " + f.preco : "a combinar"}`,
-      f.vistoria ? `✅ Quero vistoria técnica` : null,
-      ``,
-      `Vou enviar as fotos a seguir.`,
-    ].filter((l) => l !== null).join("\n");
-    abrirWA(msg, "anúncio de aparelho", `${f.marca} ${f.modelo}`);
-    dlg.close();
-    form.reset();
-  });
 }
 
 /* ============ Peças e planos ============ */
 function iniciarPecas() {
-  $("#listaPecas").innerHTML = PECAS.map((p) => `<li class="cartao pc">${p.foto
-    ? `<img src="img/${esc(p.foto)}" alt="${esc(p.nome)}" width="320" height="240" loading="lazy">` : svgPeca(p.icone)}<h3>${esc(p.nome)}</h3><p>${esc(p.uso)}</p></li>`).join("");
+  $("#listaPecas").innerHTML = PECAS.map((p) => `<li class="cartao pc">${svgPeca(p.icone)}<div class="pc-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.uso)}</p>
+    <a class="pc-orc" data-tipo="orçamento de transdutor" target="_blank" rel="noopener" href="${esc(linkWA(`Olá! Gostaria de um orçamento de ${p.nome.toLowerCase()} (conserto ou venda). Marca e modelo do aparelho: `))}">Pedir orçamento <span aria-hidden="true">→</span></a></div></li>`).join("");
   const b = $("#btnPeca");
   b.href = linkWA("Olá! Gostaria de um orçamento de conserto/venda de transdutor. Marca e modelo do aparelho: ");
   b.target = "_blank"; b.rel = "noopener"; b.dataset.tipo = "orçamento de transdutor";
@@ -468,6 +453,7 @@ function iniciarOS() {
   const fim = $("#os-fim");
   fim.addEventListener("input", () => { fim.value = fim.value.replace(/\D/g, "").slice(0, 4); });
   if (temBanco) $("#osDemo").hidden = true;
+  $("#osWA").href = linkWA("Olá! Quero saber o andamento do meu reparo. Não tenho o número da OS. Nome/clínica: ");
   const dataBR = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join("/") : "");
   const brl2 = (v) => Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 

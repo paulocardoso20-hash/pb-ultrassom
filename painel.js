@@ -274,6 +274,19 @@ function dadosClinicaDoForm(form) {
 }
 
 /* ============ Telas ============ */
+// veio do botão "Anunciar meu aparelho" do site
+const veioAnunciar = new URLSearchParams(location.search).has("anunciar");
+const formInicial = () => (veioAnunciar ? "criar" : "entrar");
+function prepararAvisoAnunciar() {
+  if (!veioAnunciar) return;
+  $("#avisoAnunciar").hidden = false;
+  const msg = [
+    "Olá! Quero anunciar meu aparelho no site da P&B Ultrassom.",
+    "", "Marca e modelo: ", "Ano: ", "Transdutores que acompanham: ", "Cidade: ", "Preço pretendido: ",
+    "", "Vou enviar as fotos a seguir.",
+  ].join("\n");
+  $("#anunciarWA").href = `https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
 function mostrarTela(id) {
   ["carregando", "telaConfig", "telaEntrar", "telaApp"].forEach((t) => { $("#" + t).hidden = t !== id; });
   $("#quem").hidden = id !== "telaApp";
@@ -292,6 +305,7 @@ function mostrarFormLogin(qual) {
 const OLHO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg>`;
 
 function iniciarLogin() {
+  prepararAvisoAnunciar();
   // monta o cadastro da clínica dentro do "Criar conta"
   $("#crClinica").innerHTML = camposClinica("cr", { comCelular: false });
   ligarCamposClinica($("#crClinica"));
@@ -401,7 +415,7 @@ function entrarNoSistema() {
 }
 async function entrarAgora() {
   const { data: { user } } = await sb.auth.getUser();
-  if (!user) { sistemaPronto = false; mostrarFormLogin("entrar"); return mostrarTela("telaEntrar"); }
+  if (!user) { sistemaPronto = false; mostrarFormLogin(formInicial()); return mostrarTela("telaEntrar"); }
   eu = user;
   let { data, error } = await sb.from("perfis").select("*").eq("id", user.id).maybeSingle();
   if (error || !data) {
@@ -1234,6 +1248,6 @@ async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
   if (recuperandoSenha) return;
   if (session) await entrarNoSistema();
-  else { mostrarFormLogin("entrar"); mostrarTela("telaEntrar"); }
+  else { mostrarFormLogin(formInicial()); mostrarTela("telaEntrar"); }
 }
 iniciar();
