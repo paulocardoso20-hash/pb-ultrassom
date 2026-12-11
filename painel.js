@@ -247,16 +247,20 @@ function ligarCamposClinica(raiz) {
       if (cep.length !== 8 || cep === ultimo) return;
       ultimo = cep;
       info.textContent = "Buscando endereço…";
+      const pre = el.id.replace(/-cep$/, "");
+      const alvo = ["rua", "bairro", "cidade", "uf"].map((id) => $(`#${pre}-${id}`));
+      window.Campos?.carregando(alvo, true);
       try {
         const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
         const d = await r.json();
+        window.Campos?.carregando(alvo, false);
         if (d.erro) { info.textContent = "CEP não encontrado. Preencha o endereço à mão."; return; }
-        const pre = el.id.replace(/-cep$/, "");
         const por = (id, v) => { const f = $(`#${pre}-${id}`); if (f && v) { f.value = v; sincronizar(f); } };
         por("rua", d.logradouro); por("bairro", d.bairro); por("cidade", d.localidade); por("uf", d.uf);
         info.textContent = "Endereço encontrado. Confira e informe o número.";
         $(`#${pre}-numero`)?.focus();
       } catch {
+        window.Campos?.carregando(alvo, false);
         info.textContent = "Não foi possível buscar o CEP agora. Preencha o endereço à mão.";
       }
     });

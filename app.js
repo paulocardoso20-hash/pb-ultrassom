@@ -250,10 +250,13 @@ function iniciarCEP() {
     if (n === ultimo) return;
     ultimo = n;
     aviso("Buscando endereço…", "buscando");
+    const alvo = Object.values(campos);
+    window.Campos?.carregando(alvo, true);
     try {
       const r = await fetch(`https://viacep.com.br/ws/${n}/json/`);
       const d = await r.json();
       if (n !== ultimo) return;                 // o CEP mudou enquanto buscava
+      window.Campos?.carregando(alvo, false);
       if (!r.ok || d.erro) { aviso("CEP não encontrado. Confira ou preencha o endereço abaixo.", "aviso-cep"); return; }
       for (const [k, el] of Object.entries(campos)) {
         if (d[k]) { el.value = d[k]; el.dataset.tocado = "1"; sincronizar(el); }
@@ -261,6 +264,7 @@ function iniciarCEP() {
       aviso("");
       (d.logradouro ? $("#ag-num") : $("#ag-rua")).focus();
     } catch {
+      window.Campos?.carregando(alvo, false);
       if (n === ultimo) aviso("Sem conexão para buscar o CEP. Preencha o endereço abaixo.", "aviso-cep");
     }
   });
