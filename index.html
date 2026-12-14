@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-  <link rel="stylesheet" href="estilo.css?v=3">
-  <script src="dados.js" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=4">
+  <script src="dados.js?v=4" defer></script>
   <script src="campos.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -84,14 +84,14 @@
           </div>
           <figure class="tela" id="tela">
             <div class="tela-img">
-              <img src="img/tela-reparo.webp" width="1000" height="800" alt="Imagem de ultrassom limpa, sem falhas" fetchpriority="high" draggable="false">
-              <img class="tela-ruim" src="img/tela-defeito.webp" width="1000" height="800" alt="A mesma imagem com faixas escuras causadas por defeito no transdutor" draggable="false">
+              <img src="img/bebe-reparo.webp" width="1000" height="800" alt="Ultrassom de um bebê de perfil, com a imagem limpa" fetchpriority="high" draggable="false">
+              <img class="tela-ruim" src="img/bebe-defeito.webp" width="1000" height="800" alt="O mesmo exame com faixas escuras causadas por defeito no transdutor" draggable="false">
               <span class="tela-lado esq" aria-hidden="true">Com defeito</span>
               <span class="tela-lado dir" aria-hidden="true">Depois do reparo</span>
               <span class="tela-linha" aria-hidden="true"></span>
               <input type="range" id="telaPos" min="0" max="100" value="50" aria-label="Comparar a imagem com defeito e depois do reparo">
             </div>
-            <figcaption>Arraste para comparar. As faixas escuras aparecem quando elementos do transdutor param de funcionar. Imagem simulada.</figcaption>
+            <figcaption>Arraste para comparar. As faixas escuras aparecem quando elementos do transdutor param de funcionar. Exame real, defeito simulado.</figcaption>
           </figure>
         </div>
       </div>
@@ -133,7 +133,7 @@
               <li><strong>Você chama</strong> no WhatsApp ou agenda a visita pelo site.</li>
               <li><strong>Fazemos o diagnóstico</strong> em até 15 dias.</li>
               <li><strong>Você aprova o orçamento</strong> antes de qualquer serviço.</li>
-              <li><strong>Entregamos funcionando</strong>, com 90 dias de garantia.</li>
+              <li><strong>Entregamos funcionando</strong>, com garantia.</li>
             </ol>
             <a class="btn btn-sec" href="#os">Consultar meu reparo</a>
           </div>
@@ -160,24 +160,15 @@
           <p>Na clínica ou na nossa bancada, para aparelhos fixos e portáteis.</p>
         </header>
         <ul class="lista-serv">
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><h3>Manutenção corretiva</h3><p>Diagnóstico e reparo de aparelhos que não ligam, travam, perdem imagem ou apresentam erros de sistema.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção corretiva" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Manutenção corretiva" href="#agendar">Agendar visita</a></div></li>
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Manutenção preventiva</h3><p>Limpeza, testes de segurança elétrica, verificação de imagem e relatório para vigilância sanitária.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção preventiva" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Manutenção preventiva" href="#agendar">Agendar visita</a></div></li>
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><h3>Conserto de transdutores</h3><p>Troca de lente acústica, cabos e conectores, recuperação de elementos e teste de cristais.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Conserto de transdutores" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Conserto de transdutores" href="#agendar">Agendar visita</a></div></li>
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><h3>Calibração e laudo</h3><p>Laudo técnico com testes em phantom para auditorias, ANVISA e convênios.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Calibração e laudo" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Calibração e laudo" href="#agendar">Agendar visita</a></div></li>
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>Instalação e mudança</h3><p>Desmontagem, transporte seguro e reinstalação do equipamento na nova sala ou unidade.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Instalação e mudança" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Instalação e mudança" href="#agendar">Agendar visita</a></div></li>
-          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><h3>Treinamento</h3><p>Treinamento de operação para médicos e técnicos após compra ou atualização de software.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Treinamento" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Treinamento" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><h3>Manutenção corretiva</h3><p>Diagnóstico e reparo de aparelhos que não ligam, travam, perdem imagem ou apresentam erros de sistema.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Manutenção corretiva" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Manutenção preventiva</h3><p>Limpeza, testes de segurança elétrica, verificação de imagem e relatório para vigilância sanitária.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Manutenção preventiva" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><h3>Conserto de transdutores</h3><p>Troca de lente acústica, cabos e conectores, recuperação de elementos e teste de cristais.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Conserto de transdutores" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><h3>Calibração e laudo</h3><p>Laudo técnico com testes em phantom para auditorias, ANVISA e convênios.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Calibração e laudo" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>Instalação e mudança</h3><p>Desmontagem, transporte seguro e reinstalação do equipamento na nova sala ou unidade.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Instalação e mudança" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><h3>Treinamento</h3><p>Treinamento de operação para médicos e técnicos após compra ou atualização de software.</p><div class="serv-acoes"><a class="serv-ag" data-agendar="Treinamento" href="#agendar">Agendar visita</a></div></li>
         </ul>
-        <div class="como">
-          <h3 class="como-tit">Como funciona</h3>
-          <ol class="passos como-passos">
-            <li><strong>Você chama</strong> no WhatsApp ou agenda a visita pelo site.</li>
-            <li><strong>Diagnóstico</strong> do aparelho em até 15 dias.</li>
-            <li><strong>Orçamento</strong> aprovado por você antes de qualquer serviço.</li>
-            <li><strong>Serviço feito</strong> com 90 dias de garantia.</li>
-          </ol>
-        </div>
         <p class="marcas">Marcas atendidas: <b>GE, Philips, Samsung, Mindray, Canon/Toshiba, Esaote, SonoScape, Siemens e Chison</b>.</p>
-        <div class="acoes"><a class="btn btn-pri btn-lg" href="#agendar">Agendar visita técnica</a></div>
+        <div class="acoes"><a class="btn btn-sec btn-lg" data-servico="serviço técnico" data-tipo="orçamento de serviço" href="#">Pedir orçamento pelo WhatsApp</a></div>
       </div>
     </section>
 
@@ -186,22 +177,17 @@
       <div class="wrap ag">
         <div class="ag-txt">
           <h2 id="t-ag">Agende uma visita técnica</h2>
-          <p>Preencha os dados do aparelho e escolha a melhor data. A solicitação chega direto no nosso WhatsApp e confirmamos o horário em até 24h úteis.</p>
+          <p>Preencha os dados do aparelho e escolha a melhor data.</p>
           <ol class="passos">
-            <li><strong>Você envia</strong> o pedido com data e período preferidos.</li>
-            <li><strong>Confirmamos</strong> o horário e o técnico responsável.</li>
+            <li><strong>Você envia</strong> o pedido, que chega no nosso WhatsApp.</li>
+            <li><strong>Confirmamos</strong> o horário e o técnico em até 24h úteis.</li>
             <li><strong>Atendemos</strong> no local e enviamos o relatório.</li>
           </ol>
           <p class="aviso">Aparelho parado com paciente agendado? Marque <strong>Urgente</strong> e priorizamos o atendimento.</p>
           <div class="ag-direto">
             <p><b>Prefere falar direto?</b> Chame no WhatsApp e agendamos pela conversa.</p>
             <a class="btn btn-claro" data-wa href="#"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Falar no WhatsApp</a>
-            <p class="mini">Horário: <span data-empresa="horario">Seg a Sex, 8h às 18h · Plantão para urgências</span></p>
           </div>
-          <ul class="selos">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>90 dias de garantia</b> nos serviços</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Diagnóstico em até 15 dias</b></span></li>
-          </ul>
         </div>
 
         <form class="cartao form" id="formAgenda" novalidate>
@@ -394,10 +380,6 @@
               <li>Cabo com isolamento danificado</li>
               <li>Ruído ou imagem que some ao mexer o cabo</li>
             </ul>
-            <ul class="selos">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>90 dias de garantia</b> no conserto</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Diagnóstico em até 15 dias</b></span></li>
-            </ul>
             <a class="btn btn-pri btn-lg" id="btnPeca" href="#">Pedir orçamento de transdutor</a>
           </div>
           <img src="img/tela-defeito.webp" width="1000" height="800" loading="lazy" alt="Imagem simulada de ultrassom com faixas escuras causadas por defeito no transdutor">
@@ -483,7 +465,6 @@
           <ul class="info">
             <li><span>WhatsApp</span><a data-empresa="telefone" data-wa href="#">(51) 99336-0910</a></li>
             <li><span>E-mail</span><a data-empresa="email" data-mail href="#">paulocardoso20@gmail.com</a></li>
-            <li><span>Região</span><b data-empresa="cidade">Todo o Rio Grande do Sul e Santa Catarina</b></li>
             <li><span>Horário</span><b data-empresa="horario">Seg a Sex, 8h às 18h</b></li>
           </ul>
           <div class="ct-botoes">

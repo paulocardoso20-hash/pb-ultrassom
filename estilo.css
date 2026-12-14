@@ -181,21 +181,11 @@ img { height: auto; }
 .serv p { margin: 0; color: var(--texto-2); }
 .serv-acoes { display: flex; flex-direction: column; align-items: flex-start; }
 .serv-acoes a { min-height: 40px; display: inline-flex; align-items: center; font-weight: 600; }
-.serv-acoes .serv-ag { font-weight: 500; color: var(--texto-2); }
-.serv-acoes .serv-ag:hover { color: var(--marca); }
 
-.como { margin-top: 64px; }
-.como-tit { font-size: 1.6rem; }
 .passos { list-style: none; counter-reset: p; padding: 0; margin: 24px 0; display: grid; gap: 18px; color: var(--texto-2); }
 .passos li { counter-increment: p; position: relative; padding: 4px 0 0 52px; min-height: 36px; }
 .passos li::before { content: counter(p); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--marca); color: var(--marca); font-weight: 700; line-height: 1; }
 .passos strong { color: var(--texto); font-weight: 600; }
-.como-passos { grid-template-columns: repeat(4, 1fr); gap: 24px 32px; }
-.como-passos li { padding: 48px 0 0; }
-.selos { list-style: none; display: grid; gap: 8px; margin: 22px 0 0; padding: 0; }
-.selos li { display: flex; align-items: center; gap: 10px; }
-.selos b { font-weight: 600; }
-.selos .ico { width: 22px; height: 22px; color: var(--ok); }
 .marcas { margin: 48px 0 0; padding-top: 20px; border-top: 1px solid var(--borda); color: var(--texto-2); }
 .marcas b { color: var(--texto); font-weight: 600; }
 
@@ -223,7 +213,6 @@ img { height: auto; }
 .ag-direto p { margin: 0 0 12px; color: var(--texto-2); }
 .ag-direto b { color: var(--texto); }
 .ag-direto .btn .ico { width: 20px; height: 20px; }
-.ag-direto .mini { margin: 12px 0 0; }
 .cep-status:empty { display: none; }
 #ag-uf { text-transform: uppercase; }
 #ag-uf::placeholder { text-transform: none; }
@@ -312,9 +301,6 @@ input:focus, select:focus, textarea:focus { background: var(--fundo); border-col
 .sinais { margin: 0 0 24px; padding: 0; list-style: none; }
 .sinais li { padding: 10px 0 10px 26px; border-bottom: 1px solid #26364a; position: relative; }
 .sinais li::before { content: ""; position: absolute; left: 2px; top: 1.05em; border: 6px solid transparent; border-left: 9px solid #ff8a3d; border-right: 0; }
-.faixa .selos { margin: 0 0 26px; color: var(--tinta-2); }
-.faixa .selos b { color: #fff; }
-.faixa .selos .ico { color: #ff8a3d; }
 .faixa .btn-pri { background: #fff; color: var(--marca-esc); }
 .faixa .btn-pri:hover { background: #dfe9f8; }
 
@@ -442,7 +428,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .serv h3 { align-self: center; }
   .serv p, .serv-acoes { grid-column: 2; }
   .serv-acoes { flex-direction: row; flex-wrap: wrap; gap: 0 24px; }
-  .como-passos { grid-template-columns: repeat(2, 1fr); }
   .caminhos { grid-template-columns: 1fr; gap: 32px; }
   .planos { grid-template-columns: 1fr; max-width: 560px; }
   .plano:not(.plano-dest) { padding-top: 28px; }
@@ -464,8 +449,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .form, .dlg-in { padding: 20px; }
   .faixa { padding: 18px; margin-inline: -8px; }
   .faixa .btn { width: 100%; }
-  .como-passos { grid-template-columns: 1fr; gap: 18px; }
-  .como-passos li { padding: 4px 0 0 52px; }
   .pc { grid-template-columns: 44px 1fr; gap: 14px; }
   .pc svg { width: 44px; height: 44px; }
   .pc-txt { grid-template-columns: 1fr; }
@@ -561,3 +544,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .campo.flut > label, .campo.flut :is(input, textarea)::placeholder { transition: none; }
   .campo.flut.carregando :is(input, select, textarea) { animation: none; }
 }
+
+/* Na página Contato os dados já estão no topo: o rodapé não repete. */
+body:has(#contato:not([hidden])) .rod-contato { display: none; }

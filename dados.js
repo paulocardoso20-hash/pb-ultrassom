@@ -81,6 +81,7 @@ const PECAS = [
 /* Fotos de terceiros usadas no site (licenças livres do Wikimedia Commons).
    Ao trocar por fotos suas, apague a linha correspondente.                 */
 const CREDITOS_FOTOS = [
+  ["Ultrassom da capa (recortado, com defeito simulado)", "Goleisureintl", "CC BY 4.0"],
   ["GE Logiq F8", "Harrison Keely", "CC BY 4.0"],
   ["GE Logiq E9", "Cantons-de-l'Est", "CC0"],
   ["GE Voluson 730 Expert", "Kitmondo Marketplace", "CC BY 2.0"],
