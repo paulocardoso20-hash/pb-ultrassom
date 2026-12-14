@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-  <link rel="stylesheet" href="estilo.css?v=4">
-  <script src="dados.js?v=4" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=5">
+  <script src="dados.js?v=5" defer></script>
   <script type="module" src="aparelho.js"></script>
 </head>
 <body>
@@ -39,9 +39,9 @@
         <span>P&amp;B Ultrassom</span>
       </a>
       <nav class="apg-nav" aria-label="Principal">
-        <a href="./#aparelhos">Aparelhos</a>
+        <a href="./#aparelhos">Vendas</a>
         <a href="./#servicos">Serviços</a>
-        <a href="./#contato">Contato</a>
+        <a href="./#defeitos">Defeitos</a>
         <a class="btn btn-pri" href="./#agendar">Agendar visita</a>
       </nav>
     </div>
@@ -121,10 +121,17 @@
     </div>
   </main>
 
-  <footer class="rodape">
+  <footer class="rodape" id="contato">
     <div class="wrap rod-in">
+      <h2>Fale com a P&amp;B</h2>
+      <ul class="rod-contato">
+        <li><span>WhatsApp</span><a data-tipo="whatsapp" target="_blank" rel="noopener" href="https://wa.me/5551993360910?text=Ol%C3%A1%2C%20P%26B%20Ultrassom!%20Vim%20pelo%20site.">(51) 99336-0910</a></li>
+        <li><span>E-mail</span><a href="mailto:paulocardoso20@gmail.com">paulocardoso20@gmail.com</a></li>
+        <li><span>Atendimento</span><b>Todo o Rio Grande do Sul e Santa Catarina</b></li>
+        <li><span>Horário</span><b>Seg a Sex, 8h às 18h · Plantão para urgências</b></li>
+      </ul>
       <p><b>P&amp;B Ultrassom</b> · Soluções Inteligentes</p>
-      <p class="mini">Assistência técnica e venda de aparelhos de ultrassom em todo o RS e SC · <a href="./#contato">Contato</a></p>
+      <nav class="rod-links" aria-label="Rodapé"><a href="./">Início</a><a href="guia-ultrassom-novo-ou-usado.html">Novo ou usado?</a><a href="privacidade.html">Privacidade</a></nav>
     </div>
   </footer>
 </body>

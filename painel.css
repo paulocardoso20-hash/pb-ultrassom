@@ -205,3 +205,18 @@ details.pn-historico ol { margin-top: 8px; }
 .pn-sem-conta p { margin: 0; }
 .pn-sem-conta p + p { margin-top: 6px; }
 .pn-sem-conta a { font-weight: 700; color: var(--marca); }
+
+/* ---------- Pedidos do site ---------- */
+.pn-ped { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 18px 20px; scroll-margin-top: 90px; }
+.pn-ped p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.pn-ped-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
+.pn-ped-cab h2 { margin: 0; font-size: 1.2rem; }
+.pn-ped-data { margin-left: auto; color: var(--texto-2); font-size: .9rem; }
+.pn-ped-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pn-ped-acoes label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pn-ped-acoes select { width: auto; }
+.pn-ped-anexos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; align-items: start; margin-top: 16px; }
+.pn-ped-anexos[hidden] { display: none; }
+.pn-ped-anexos figure { margin: 0; }
+.pn-ped-anexos :is(img, video) { display: block; width: 100%; height: 220px; object-fit: contain; background: #05080c; border-radius: 6px; }
+.pn-ped-anexos .btn { grid-column: 1 / -1; justify-self: start; }

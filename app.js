@@ -124,7 +124,8 @@ function iniciarAreas() {
   function mostrar() {
     const id = decodeURIComponent(location.hash.slice(1)) || "inicio";
     const alvo = document.getElementById(id);
-    const view = alvo?.closest(".view") || $("#inicio");
+    // "#contato" fica no rodapé de todas as páginas: mantém a área aberta e só desce até ele
+    const view = alvo?.closest(".view") || (alvo && views.find((v) => !v.hidden)) || $("#inicio");
     if (view.id !== areaAtual) {
       areaAtual = view.id;
       if (view.id !== "inicio") rastrear("area");
@@ -132,7 +133,7 @@ function iniciarAreas() {
     const trocar = () => {
       views.forEach((v) => { v.hidden = v !== view; });
       $$("#menu a, .rod-links a").forEach((a) => {
-        a.getAttribute("href") === `#${view.id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+        a.getAttribute("href") === `#${view.dataset.menu || view.id}` ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
       });
       const h = view.querySelector("h1, h2");
       document.title = view.id === "inicio" ? tituloBase : `${h.textContent} — ${EMPRESA.nome}`;
@@ -292,7 +293,16 @@ function iniciarAgenda() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validar(form)) return;
+    if (anexos.some((a) => a.estado === "enviando")) {
+      avisoAnexos(ESPERE);
+      $("#anexos").scrollIntoView({ block: "center" });
+      return;
+    }
     const f = Object.fromEntries(new FormData(form));
+    const prontos = anexos.filter((a) => a.estado === "ok");
+    if (prontos.length) { f.id = crypto.randomUUID(); f.anexos = prontos.map((a) => a.caminho); }
+    const videos = prontos.filter((a) => a.video).length, fotos = prontos.length - videos;
+    const conta = [fotos && `${fotos} foto${fotos > 1 ? "s" : ""}`, videos && `${videos} vídeo${videos > 1 ? "s" : ""}`].filter(Boolean).join(" e ");
     const dataBR = new Date(f.data + "T12:00").toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit" });
     const msg = [
       `*Pedido de visita técnica*${f.urgente ? " — 🔴 URGENTE" : ""}`,
@@ -305,6 +315,7 @@ function iniciarAgenda() {
       `🩻 Aparelho: ${f.marca}${f.modelo ? " " + f.modelo : ""}`,
       `🔧 Serviço: ${f.servico}`,
       f.descricao ? `📝 ${f.descricao}` : null,
+      conta ? `📎 ${conta} no painel: ${EMPRESA.site}painel.html?pedido=${f.id}` : null,
       ``,
       `📅 Preferência: ${dataBR}, ${f.periodo.toLowerCase()}`,
     ].filter((l) => l !== null).join("\n");
@@ -330,6 +341,7 @@ function salvarAgendamento(f) {
     marca: f.marca, modelo: vazio(f.modelo), servico: f.servico, descricao: vazio(f.descricao),
     data_preferida: f.data, periodo: f.periodo, urgente: !!f.urgente,
     origem: vazio(p.get("origem") || p.get("utm_source") || p.get("ref")),
+    ...(f.anexos ? { id: f.id, anexos: f.anexos } : {}),
   };
   fetch(`${SUPABASE.url}/rest/v1/agendamentos`, {
     method: "POST",
@@ -408,10 +420,11 @@ async function iniciarVitrine() {
       (f.cond === "todos" || (f.cond === "cliente" ? a.origem === "cliente" : a.condicao === f.cond)) &&
       (!f.tipo || a.tipo === f.tipo) &&
       (!f.marca || a.marca === f.marca) &&
+      (!f.uso || normal(a.especialidades.join(" ")).includes("veterin")) &&   // "Veterinário", "Veterinária"…
       (!busca || normal([a.marca, a.modelo, ...a.especialidades].join(" ")).includes(busca))
     );
     lista.innerHTML = itens.length ? itens.map(cartaoAparelho).join("") :
-      `<li class="vazio">${erroBanco ? "Não foi possível carregar a vitrine agora. " : aparelhos.length ? "Nenhum aparelho com esses filtros. " : "Novos aparelhos em breve. "}<a href="${linkWA("Olá! Procuro um aparelho de ultrassom que não encontrei no site.")}" data-tipo="procura aparelho" target="_blank" rel="noopener">Diga o que procura</a> e buscamos para você.</li>`;
+      `<li class="vazio">${erroBanco ? "Não foi possível carregar a vitrine agora. " : f.uso ? "Nenhum aparelho veterinário com esses filtros agora. " : aparelhos.length ? "Nenhum aparelho com esses filtros. " : "Novos aparelhos em breve. "}<a href="${linkWA(`Olá! Procuro um aparelho de ultrassom${f.uso ? " veterinário" : ""} que não encontrei no site.`)}" data-tipo="procura aparelho" target="_blank" rel="noopener">Diga o que procura</a> e buscamos para você.</li>`;
     $("#contagem").textContent = `${itens.length} ${itens.length === 1 ? "aparelho encontrado" : "aparelhos encontrados"}`;
   }
   filtros.addEventListener("input", render);
@@ -467,13 +480,109 @@ function iniciarAnuncio() {
 /* ============ Peças e planos ============ */
 function iniciarPecas() {
   $("#listaPecas").innerHTML = PECAS.map((p) => `<li class="pc">${svgPeca(p.icone)}<div class="pc-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.uso)}</p>
-    <a class="pc-orc" data-tipo="orçamento de transdutor" target="_blank" rel="noopener" href="${esc(linkWA(`Olá! Gostaria de um orçamento de ${p.nome.toLowerCase()} (conserto ou venda). Marca e modelo do aparelho: `))}">Pedir orçamento</a></div></li>`).join("");
-  const b = $("#btnPeca");
-  b.href = linkWA("Olá! Gostaria de um orçamento de conserto/venda de transdutor. Marca e modelo do aparelho: ");
-  b.target = "_blank"; b.rel = "noopener"; b.dataset.tipo = "orçamento de transdutor";
+    <a class="pc-orc" data-tipo="orçamento de transdutor" target="_blank" rel="noopener" href="${esc(linkWA(`Olá! Gostaria de um orçamento de ${p.nome.toLowerCase()} . Marca e modelo do aparelho: `))}">Pedir orçamento</a></div></li>`).join("");
   $$("[data-plano]").forEach((btn) => btn.addEventListener("click", () =>
     abrirWA(`Olá! Tenho interesse no contrato de manutenção *${btn.dataset.plano}*. Quantos aparelhos: `,
       "contrato de manutenção", `Plano ${btn.dataset.plano}`)));
+}
+
+/* ============ Defeitos (lista em dados.js) ============ */
+function iniciarDefeitos() {
+  $("#listaDefeitos").innerHTML = DEFEITOS.map((g) => `<section class="def-grupo"><h3>${esc(g.grupo)}</h3>
+    ${g.itens.map((d) => `<details class="def"><summary>${esc(d.nome)}</summary>
+      <dl><dt>Causa mais comum</dt><dd>${esc(d.causa)}</dd><dt>Antes de chamar</dt><dd>${esc(d.conferir)}</dd></dl>
+      <a class="btn btn-sec" href="#agendar" data-agendar="${esc(d.servico)}" data-desc="${esc(d.nome)}.">Informar este defeito</a></details>`).join("")}</section>`).join("");
+}
+
+/* ============ Fotos e vídeos do problema ============
+   Sobem assim que são escolhidos, para uma área privada do banco ("chamados"):
+   o visitante só consegue enviar; quem vê é a equipe, pelo painel (aba Pedidos). */
+const ANX_MAX = 5, ANX_MB = 25;
+const ESPERE = "Espere os arquivos terminarem de subir e envie de novo.";
+const ANX_TIPOS = {
+  jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif",
+  mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm", "3gp": "video/3gpp",
+};
+const anexos = [];   // { nome, video, estado: "enviando" | "ok" | "erro", pct, caminho, xhr }
+const avisoAnexos = (t = "") => { $("#anxAviso").textContent = t; };
+
+// foto de celular tem vários MB: reduz antes de enviar (se o navegador não abrir o formato, vai a original)
+async function reduzirFoto(arq) {
+  try {
+    const img = await createImageBitmap(arq);
+    const escala = Math.min(1, 1920 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * escala); c.height = Math.round(img.height * escala);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    img.close?.();
+    return await new Promise((ok) => c.toBlob(ok, "image/jpeg", .85));
+  } catch { return null; }
+}
+
+function desenharAnexos() {
+  const estado = { enviando: (a) => `Enviando… ${a.pct}%`, ok: () => "Enviado", erro: () => "Não foi enviado" };
+  $("#anxLista").innerHTML = anexos.map((a, i) => `<li data-estado="${a.estado}">
+    <span class="anx-nome">${esc(a.nome)}</span><span class="anx-estado">${estado[a.estado](a)}</span>
+    <button type="button" data-tirar="${i}" aria-label="Tirar ${esc(a.nome)}">×</button>
+    ${a.estado === "enviando" ? `<progress max="100" value="${a.pct}" aria-label="Envio de ${esc(a.nome)}"></progress>` : ""}</li>`).join("");
+}
+
+function enviarAnexo(a, corpo, tipo, ext) {
+  a.caminho = `${crypto.randomUUID()}.${ext}`;
+  const x = a.xhr = new XMLHttpRequest();
+  const falhou = () => {
+    a.estado = "erro"; desenharAnexos();
+    avisoAnexos("Um arquivo não foi enviado. Envie o pedido normalmente e mande esse arquivo na conversa do WhatsApp.");
+  };
+  x.open("POST", `${SUPABASE.url}/storage/v1/object/chamados/${a.caminho}`);
+  x.setRequestHeader("apikey", SUPABASE.chave);
+  x.setRequestHeader("Content-Type", tipo);
+  x.upload.onprogress = (e) => { if (e.lengthComputable) { a.pct = Math.min(99, Math.round(e.loaded / e.total * 100)); desenharAnexos(); } };
+  x.onload = () => {
+    if (x.status < 200 || x.status > 299) return falhou();
+    a.estado = "ok"; desenharAnexos();
+    // só troca o aviso de espera; um aviso de arquivo recusado continua na tela
+    if (!anexos.some((o) => o.estado === "enviando") && $("#anxAviso").textContent === ESPERE) avisoAnexos("Arquivos enviados. Agora pode enviar o pedido.");
+  };
+  x.onerror = falhou;
+  x.send(corpo);
+}
+
+function iniciarAnexos() {
+  if (!temBanco) { $("#anexos").hidden = true; return; }
+  $("#ag-anexos").addEventListener("change", async (e) => {
+    const escolhidos = [...e.target.files];
+    e.target.value = "";
+    avisoAnexos();
+    const recusas = [];
+    for (const arq of escolhidos) {
+      let ext = arq.name.split(".").pop().toLowerCase();
+      let tipo = ANX_TIPOS[ext];
+      if (!tipo) { ext = Object.keys(ANX_TIPOS).find((k) => ANX_TIPOS[k] === arq.type); tipo = ext && arq.type; }
+      if (!tipo) { recusas.push(`${arq.name}: só foto ou vídeo.`); continue; }
+      if (anexos.length >= ANX_MAX) { recusas.push(`Limite de ${ANX_MAX} arquivos.`); break; }
+      const a = { nome: arq.name, video: tipo.startsWith("video/"), estado: "enviando", pct: 0 };
+      anexos.push(a); desenharAnexos();
+      const menor = a.video ? null : await reduzirFoto(arq);
+      if (!anexos.includes(a)) continue;               // tiraram enquanto preparava
+      const corpo = menor || arq;
+      if (corpo.size > ANX_MB * 1024 * 1024) {
+        anexos.splice(anexos.indexOf(a), 1); desenharAnexos();
+        recusas.push(`${arq.name}: passa de ${ANX_MB} MB. Grave um vídeo mais curto ou mande pelo WhatsApp.`);
+        continue;
+      }
+      enviarAnexo(a, corpo, menor ? "image/jpeg" : tipo, menor ? "jpg" : ext);
+    }
+    if (recusas.length) avisoAnexos(recusas.join(" "));
+  });
+  $("#anxLista").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tirar]");
+    if (!b) return;
+    const [a] = anexos.splice(+b.dataset.tirar, 1);
+    if (a.estado === "enviando") a.xhr?.abort();
+    desenharAnexos(); avisoAnexos();
+    $("#ag-anexos").focus();
+  });
 }
 
 /* ============ Ordem de serviço ============ */
@@ -541,6 +650,8 @@ function iniciarOS() {
 aplicarEmpresa();
 iniciarMenu();
 iniciarTela();
+iniciarDefeitos();
+iniciarAnexos();
 iniciarAgenda();
 iniciarVitrine();
 iniciarAnuncio();

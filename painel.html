@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-  <link rel="stylesheet" href="estilo.css?v=4">
-  <link rel="stylesheet" href="painel.css?v=3">
-  <script src="dados.js?v=4" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=5">
+  <link rel="stylesheet" href="painel.css?v=5">
+  <script src="dados.js?v=5" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
-  <script src="campos.js" defer></script>
-  <script src="painel.js" defer></script>
+  <script src="campos.js?v=5" defer></script>
+  <script src="painel.js?v=5" defer></script>
 </head>
 <body class="pn">
   <header class="topo">
@@ -98,7 +98,7 @@
           </fieldset>
           <p class="pn-msg" aria-live="polite"></p>
           <button class="btn btn-pri btn-cheio" type="submit">Criar conta</button>
-          <p class="mini">CPF/CNPJ, endereço, e-mails e telefones ficam guardados com sigilo: só a administração da P&amp;B vê.</p>
+          <p class="mini">CPF/CNPJ, endereço, e-mails e telefones ficam guardados com sigilo: só a administração da P&amp;B vê. <a href="privacidade.html" target="_blank">Privacidade</a></p>
         </form>
 
         <form class="form-pn" id="formNovaSenha" hidden novalidate>
@@ -115,6 +115,7 @@
     <section id="telaApp" hidden>
       <nav class="pn-abas" aria-label="Seções">
         <button type="button" data-aba="os">Ordens de serviço</button>
+        <button type="button" data-aba="pedidos">Pedidos do site</button>
         <button type="button" data-aba="minhasos">Minhas OS e laudos</button>
         <button type="button" data-aba="anuncios">Anúncios</button>
         <button type="button" data-aba="meus">Meus anúncios</button>
@@ -149,6 +150,20 @@
           <button class="btn btn-pri" type="button" id="pedirLaudo">+ Solicitar laudo</button>
         </div>
         <ul class="pn-lista-os" id="listaMinhasOS"></ul>
+      </div>
+
+      <!-- Pedidos de visita feitos no site (ADM e técnicos) -->
+      <div class="pn-aba" id="aba-pedidos" hidden>
+        <div class="pn-barra">
+          <select id="pdFiltro" aria-label="Filtrar pedidos">
+            <option value="novo">Novos</option>
+            <option value="confirmado">Confirmados</option>
+            <option value="atendido">Atendidos</option>
+            <option value="cancelado">Cancelados</option>
+            <option value="">Todos</option>
+          </select>
+        </div>
+        <ul class="pn-lista-os" id="listaPedidos"></ul>
       </div>
 
       <!-- Anúncios (ADM) -->
@@ -340,7 +355,7 @@
         <div class="campo"><label for="an-preco">Valor pedido (R$)</label><input id="an-preco" name="preco" inputmode="decimal" required placeholder="Ex.: 85.000" pattern="[\d.]+(,\d{1,2})?"><p class="erro">Informe o valor, ex.: 85.000</p><p class="mini">Não aparece no site: lá fica “Sob consulta”.</p></div>
         <div class="campo"><label for="an-cidade">Cidade</label><input id="an-cidade" name="cidade" required autocomplete="address-level2"><p class="erro">Informe a cidade.</p></div>
       </div>
-      <div class="campo"><label for="an-esp">Especialidades</label><input id="an-esp" name="especialidades" placeholder="Ex.: Abdômen, Obstetrícia, Vascular"></div>
+      <div class="campo"><label for="an-esp">Especialidades</label><input id="an-esp" name="especialidades" placeholder="Ex.: Abdômen, Obstetrícia, Vascular"><p class="mini">Serve para animais? Escreva também “Veterinário”: o site tem um filtro só para isso.</p></div>
       <div class="campo"><label for="an-trans">Transdutores que acompanham</label><input id="an-trans" name="transdutores" placeholder="Ex.: Convexo, Linear, Endocavitário"></div>
       <div class="campo"><label for="an-desc">Descrição</label><textarea id="an-desc" name="descricao" rows="3" placeholder="Estado de conservação, horas de uso, motivo da venda…"></textarea></div>
 

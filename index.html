@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
-  <link rel="stylesheet" href="estilo.css?v=4">
-  <script src="dados.js?v=4" defer></script>
-  <script src="campos.js" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="estilo.css?v=5">
+  <script src="dados.js?v=5" defer></script>
+  <script src="campos.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,6 +34,7 @@
       <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3.5 3.5V16H14"/><circle cx="6" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
       <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v5"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3.5L9 4.5h6L16.5 7H20a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     </defs>
   </svg>
@@ -52,11 +53,10 @@
       <nav id="menu" popover aria-label="Principal">
         <ul>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#aparelhos">Aparelhos</a></li>
-          <li><a href="#pecas">Transdutores</a></li>
+          <li><a href="#aparelhos">Vendas</a></li>
+          <li><a href="#defeitos">Defeitos</a></li>
           <li><a href="#contratos">Contratos</a></li>
           <li><a href="#os">Consultar OS</a></li>
-          <li><a href="#contato">Contato</a></li>
           <li><a href="painel.html">Entrar</a></li>
           <li><a class="btn btn-pri" href="#agendar">Agendar visita</a></li>
         </ul>
@@ -100,16 +100,14 @@
         <div class="wrap sintomas">
           <div class="sintomas-txt">
             <h2 id="t-sint">O que está acontecendo com o aparelho?</h2>
-            <p>Escolha o problema e o pedido de visita já abre com o serviço certo. Se não souber dizer, mande uma foto da tela no WhatsApp.</p>
-            <a class="btn btn-sec" data-wa data-tipo="foto do problema" href="#">Mandar foto do problema</a>
+            <p>Escolha o problema e o pedido de visita já abre com o serviço certo. Nele dá para anexar foto e vídeo.</p>
+            <a class="btn btn-sec" href="#defeitos">Ver todos os defeitos</a>
           </div>
           <ul class="sint-lista">
             <li><a href="#agendar" data-agendar="Conserto de transdutores" data-desc="Faixas escuras na imagem."><b>Faixas escuras na imagem</b><span>Pode ser o transdutor</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
             <li><a href="#agendar" data-agendar="Manutenção corretiva" data-desc="O aparelho não liga ou desliga sozinho."><b>Não liga ou desliga sozinho</b><span>Diagnóstico e reparo do aparelho</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
             <li><a href="#agendar" data-agendar="Manutenção corretiva" data-desc="O aparelho trava ou mostra mensagem de erro."><b>Trava ou mostra mensagem de erro</b><span>Diagnóstico e reparo do sistema</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
             <li><a href="#agendar" data-agendar="Conserto de transdutores" data-desc="Lente rachada ou cabo do transdutor danificado."><b>Lente rachada ou cabo machucado</b><span>Troca de lente, cabo e conector</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="#agendar" data-agendar="Calibração e laudo"><b>Preciso de laudo técnico</b><span>Para auditoria, ANVISA e convênios</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-            <li><a href="#agendar" data-agendar="Instalação e mudança"><b>Vou mudar o aparelho de lugar</b><span>Desmontagem, transporte e reinstalação</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
           </ul>
         </div>
       </section>
@@ -144,9 +142,48 @@
         <div class="wrap">
           <h2 id="t-mais">Também fazemos</h2>
           <div class="caminhos">
-            <div><h3>Transdutores e peças</h3><p>Conserto e venda de transdutores, placas, fontes e baterias.</p><a class="elo" href="#pecas">Ver transdutores e peças</a></div>
+            <div><h3>Transdutores e peças</h3><p>Venda de transdutores, placas, fontes e baterias.</p><a class="elo" href="#pecas">Ver transdutores e peças</a></div>
             <div><h3>Contrato de manutenção</h3><p>Visitas preventivas programadas para clínicas e hospitais.</p><a class="elo" href="#contratos">Comparar os planos</a></div>
             <div><h3>Venda do seu aparelho</h3><p>Anuncie de graça na nossa vitrine, com vistoria técnica opcional.</p><button class="elo" type="button" data-anunciar>Anunciar meu aparelho</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-faq">
+        <div class="wrap sintomas">
+          <h2 id="t-faq">Perguntas frequentes</h2>
+          <div class="faq-lista">
+          <details class="cartao faq" name="faq" open>
+            <summary>Quais regiões vocês atendem?</summary>
+            <p>Fazemos visita técnica em todo o Rio Grande do Sul e Santa Catarina. Aparelhos e transdutores de outros estados podem ser enviados por transportadora.</p>
+          </details>
+          <details class="cartao faq" name="faq">
+            <summary>Quanto custa o orçamento?</summary>
+            <p>O diagnóstico em bancada é gratuito se o reparo for aprovado. Visitas técnicas têm taxa de deslocamento informada no agendamento.</p>
+          </details>
+          <details class="cartao faq" name="faq">
+            <summary>Quanto tempo leva o diagnóstico?</summary>
+            <p>O diagnóstico fica pronto em até 15 dias. Você recebe o orçamento detalhado e só fazemos o serviço depois da sua aprovação.</p>
+          </details>
+          <details class="cartao faq" name="faq">
+            <summary>O conserto tem garantia?</summary>
+            <p>Sim. Todo serviço feito pela P&amp;B tem 90 dias de garantia.</p>
+          </details>
+          <details class="cartao faq" name="faq">
+            <summary>Como anunciar meu aparelho no site?</summary>
+            <p>Clique em “Anunciar meu aparelho” na página de aparelhos e crie sua conta grátis de clínica para cadastrar o anúncio com fotos. Se preferir, mande as informações e fotos pelo WhatsApp. O anúncio aparece depois da nossa aprovação; a vistoria técnica é opcional e dá mais segurança ao comprador.</p>
+          </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="chamada" aria-labelledby="t-cham">
+        <div class="wrap">
+          <h2 id="t-cham">Vai equipar ou renovar sua clínica?</h2>
+          <p>Conte o que você precisa e ajudamos a escolher o aparelho de ultrassom certo. A cotação é pelo WhatsApp, sem compromisso.</p>
+          <div class="chamada-botoes">
+            <a class="btn btn-lg btn-branco" data-servico="aparelho de ultrassom" data-tipo="cotação de aparelho" href="#">Pedir cotação</a>
+            <a class="btn btn-lg btn-contorno" href="#aparelhos">Ver aparelhos</a>
           </div>
         </div>
       </section>
@@ -295,6 +332,14 @@
               <label for="ag-desc">Descreva o problema <span class="opc">(opcional)</span></label>
               <textarea id="ag-desc" name="descricao" rows="3" placeholder="Ex.: imagem com faixa escura no transdutor convexo"></textarea>
             </div>
+            <div class="anexos" id="anexos">
+              <p class="rot" id="rot-anx">Fotos e vídeos do problema <span class="opc">(opcional)</span></p>
+              <label class="btn btn-sec anx-botao"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg> Anexar foto ou vídeo
+                <input id="ag-anexos" type="file" multiple accept="image/*,video/*" aria-describedby="anx-dica"></label>
+              <p class="mini" id="anx-dica">Até 5 arquivos, com no máximo 25 MB cada. Cubra o nome do paciente, se aparecer na tela.</p>
+              <ul class="anx-lista" id="anxLista"></ul>
+              <p class="mini anx-aviso" id="anxAviso" role="status"></p>
+            </div>
           </fieldset>
 
           <fieldset>
@@ -317,7 +362,7 @@
           </fieldset>
 
           <button class="btn btn-pri btn-lg btn-cheio" type="submit">Enviar pedido pelo WhatsApp</button>
-          <p class="mini">Ao enviar, abriremos o WhatsApp com a mensagem pronta. Seus dados também ficam guardados com segurança na P&amp;B, usados só para agendar e acompanhar o seu atendimento.</p>
+          <p class="mini">Ao enviar, abriremos o WhatsApp com a mensagem pronta. Seus dados também ficam guardados com segurança na P&amp;B, usados só para agendar e acompanhar o seu atendimento. <a href="privacidade.html" target="_blank">Veja como cuidamos dos seus dados</a>.</p>
         </form>
       </div>
     </section>
@@ -325,10 +370,11 @@
     <!-- APARELHOS -->
     <section class="view sec" id="aparelhos" hidden aria-labelledby="t-ap">
       <div class="wrap">
+        <nav class="abas" aria-label="Vendas"><a href="#aparelhos" aria-current="page">Aparelhos</a><a href="#pecas">Transdutores</a></nav>
         <header class="sec-cab cab-linha">
           <div>
             <h2 id="t-ap">Aparelhos de ultrassom novos e usados</h2>
-            <p>Aparelhos nossos, revisados em bancada, e anúncios de clientes com vistoria técnica opcional.</p>
+            <p>Aparelhos nossos, revisados em bancada, e anúncios de clientes com vistoria técnica opcional. Na dúvida, veja <a href="guia-ultrassom-novo-ou-usado.html">como escolher entre novo e usado</a>.</p>
           </div>
           <div class="anunciar-box">
             <button class="btn btn-sec" type="button" id="abrirAnunciar">Anunciar meu aparelho</button>
@@ -349,6 +395,11 @@
             <option value="portatil">Portátil</option>
             <option value="fixo">Fixo (carrinho)</option>
           </select>
+          <label class="sr" for="f-uso">Uso</label>
+          <select id="f-uso" name="uso">
+            <option value="">Todos os usos</option>
+            <option value="veterinario">Veterinário</option>
+          </select>
           <label class="sr" for="f-marca">Marca</label>
           <select id="f-marca" name="marca"><option value="">Todas as marcas</option></select>
           <label class="sr" for="f-busca">Buscar</label>
@@ -361,29 +412,50 @@
     </section>
 
     <!-- PEÇAS -->
-    <section class="view sec sec-suave" id="pecas" hidden aria-labelledby="t-pc">
+    <section class="view sec sec-suave" id="pecas" data-menu="aparelhos" hidden aria-labelledby="t-pc">
       <div class="wrap">
+        <nav class="abas" aria-label="Vendas"><a href="#aparelhos">Aparelhos</a><a href="#pecas" aria-current="page">Transdutores</a></nav>
         <header class="sec-cab">
-          <h2 id="t-pc">Conserto e venda de transdutores</h2>
-          <p>O transdutor é a peça que mais sofre no dia a dia. Consertamos ou fornecemos um novo/recondicionado, com teste de elementos antes da entrega.</p>
+          <h2 id="t-pc">Transdutores e peças à venda</h2>
+          <p>Novos ou recondicionados, com teste de elementos antes da entrega. O seu tem conserto? <a href="#defeitos">Veja os defeitos</a>.</p>
         </header>
         <div class="pecas-in">
           <ul class="grade-pc" id="listaPecas"></ul>
           <img class="pecas-foto" src="img/transdutor-uso.webp" width="800" height="1120" loading="lazy" alt="Transdutor de ultrassom em uso durante exame">
         </div>
-        <div class="faixa">
-          <div class="faixa-txt">
-            <h3>Sinais de que o transdutor precisa de reparo</h3>
-            <ul class="sinais">
-              <li>Faixas escuras verticais na imagem</li>
-              <li>Lente descolando, rachada ou com bolhas</li>
-              <li>Cabo com isolamento danificado</li>
-              <li>Ruído ou imagem que some ao mexer o cabo</li>
-            </ul>
-            <a class="btn btn-pri btn-lg" id="btnPeca" href="#">Pedir orçamento de transdutor</a>
-          </div>
-          <img src="img/tela-defeito.webp" width="1000" height="800" loading="lazy" alt="Imagem simulada de ultrassom com faixas escuras causadas por defeito no transdutor">
+      </div>
+    </section>
+
+    <!-- DEFEITOS (a lista fica em dados.js) -->
+    <section class="view sec" id="defeitos" hidden aria-labelledby="t-df">
+      <div class="wrap">
+        <header class="sec-cab">
+          <h2 id="t-df">Principais defeitos em ultrassom</h2>
+          <p>Toque no defeito para ver a causa mais comum e o que conferir antes de chamar a assistência.</p>
+        </header>
+        <div class="def-in">
+          <div id="listaDefeitos"></div>
+          <aside class="def-lado">
+            <figure>
+              <img src="img/tela-defeito.webp" width="1000" height="800" loading="lazy" alt="Ultrassom simulado com faixas escuras verticais">
+              <figcaption>Faixas escuras: o defeito mais típico de transdutor. Imagem simulada.</figcaption>
+            </figure>
+            <h3>Não achou o seu?</h3>
+            <p>Conte o que está acontecendo e anexe uma foto ou um vídeo do problema.</p>
+            <a class="btn btn-pri" href="#agendar" data-agendar="Manutenção corretiva">Informar outro defeito</a>
+          </aside>
         </div>
+
+        <section class="cuidados" id="cuidados" aria-labelledby="t-cuid">
+          <h2 id="t-cuid">Cuidados que evitam defeito</h2>
+          <ul>
+            <li><h3>Limpe o transdutor após cada exame</h3><p>Tire todo o gel com pano macio e use só o desinfetante indicado no manual. Produto errado resseca e descola a lente.</p></li>
+            <li><h3>Guarde no suporte, com o cabo solto</h3><p>Não enrole apertado nem deixe o cabo no chão, no caminho das rodas.</p></li>
+            <li><h3>Limpe os filtros de ar</h3><p>Siga o intervalo do manual e deixe espaço entre o aparelho e a parede para o ar circular.</p></li>
+            <li><h3>Proteja da queda de energia</h3><p>Use tomada aterrada e nobreak adequado à potência. Desligue sempre pelo botão do aparelho, não pela tomada.</p></li>
+            <li><h3>Faça a preventiva</h3><p>Ela encontra desgaste antes de o aparelho parar. <a href="#contratos">Veja os contratos</a>.</p></li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -456,61 +528,21 @@
         </div>
       </div>
     </section>
-
-    <!-- CONTATO -->
-    <section class="view sec" id="contato" hidden aria-labelledby="t-co">
-      <div class="wrap contato">
-        <div>
-          <h2 id="t-co">Fale com a P&amp;B</h2>
-          <ul class="info">
-            <li><span>WhatsApp</span><a data-empresa="telefone" data-wa href="#">(51) 99336-0910</a></li>
-            <li><span>E-mail</span><a data-empresa="email" data-mail href="#">paulocardoso20@gmail.com</a></li>
-            <li><span>Horário</span><b data-empresa="horario">Seg a Sex, 8h às 18h</b></li>
-          </ul>
-          <div class="ct-botoes">
-            <a class="btn btn-pri btn-lg" data-wa href="#"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
-            <a class="btn btn-sec btn-lg" href="#agendar">Agendar visita</a>
-          </div>
-        </div>
-        <div class="faq-lista">
-          <h3>Perguntas frequentes</h3>
-          <details class="cartao faq" name="faq" open>
-            <summary>Quais regiões vocês atendem?</summary>
-            <p>Fazemos visita técnica em todo o Rio Grande do Sul e Santa Catarina. Aparelhos e transdutores de outros estados podem ser enviados por transportadora.</p>
-          </details>
-          <details class="cartao faq" name="faq">
-            <summary>Quanto custa o orçamento?</summary>
-            <p>O diagnóstico em bancada é gratuito se o reparo for aprovado. Visitas técnicas têm taxa de deslocamento informada no agendamento.</p>
-          </details>
-          <details class="cartao faq" name="faq">
-            <summary>Quanto tempo leva o diagnóstico?</summary>
-            <p>O diagnóstico fica pronto em até 15 dias. Você recebe o orçamento detalhado e só fazemos o serviço depois da sua aprovação.</p>
-          </details>
-          <details class="cartao faq" name="faq">
-            <summary>O conserto tem garantia?</summary>
-            <p>Sim. Todo serviço feito pela P&amp;B tem 90 dias de garantia.</p>
-          </details>
-          <details class="cartao faq" name="faq">
-            <summary>Como anunciar meu aparelho no site?</summary>
-            <p>Clique em “Anunciar meu aparelho” na página de aparelhos e crie sua conta grátis de clínica para cadastrar o anúncio com fotos. Se preferir, mande as informações e fotos pelo WhatsApp. O anúncio aparece depois da nossa aprovação; a vistoria técnica é opcional e dá mais segurança ao comprador.</p>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="rodape">
+  <footer class="rodape" id="contato">
     <div class="wrap rod-in">
-      <p><b data-empresa="nome">P&amp;B Ultrassom</b> · <span data-empresa="slogan">Soluções Inteligentes</span></p>
-      <nav class="rod-links" aria-label="Rodapé">
-        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#aparelhos">Aparelhos</a><a href="#contato">Contato</a><a href="painel.html">Área restrita</a>
-      </nav>
+      <h2>Fale com a P&amp;B</h2>
       <ul class="rod-contato">
         <li><span>WhatsApp</span><a data-empresa="telefone" data-wa href="#">(51) 99336-0910</a></li>
         <li><span>E-mail</span><a data-empresa="email" data-mail href="#">paulocardoso20@gmail.com</a></li>
         <li><span>Atendimento</span><b data-empresa="cidade">Todo o Rio Grande do Sul e Santa Catarina</b></li>
         <li><span>Horário</span><b data-empresa="horario">Seg a Sex, 8h às 18h · Plantão para urgências</b></li>
       </ul>
+      <p><b data-empresa="nome">P&amp;B Ultrassom</b> · <span data-empresa="slogan">Soluções Inteligentes</span></p>
+      <nav class="rod-links" aria-label="Rodapé">
+        <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#aparelhos">Vendas</a><a href="#defeitos">Defeitos</a><a href="#contratos">Contratos</a><a href="privacidade.html">Privacidade</a><a href="painel.html">Área restrita</a>
+      </nav>
       <p class="mini">Marcas citadas pertencem aos seus fabricantes. Não somos representante oficial, salvo indicação.</p>
       <details class="creditos">
         <summary>Créditos das fotos</summary>

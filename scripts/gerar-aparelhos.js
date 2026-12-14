@@ -63,6 +63,7 @@ for (const a of aparelhos) await writeFile(path.join(pasta, nomeArquivo(a)), pag
 const hoje = new Date().toISOString().slice(0, 10);
 const urls = [
   `  <url><loc>${site}</loc><lastmod>${hoje}</lastmod></url>`,
+  ...["guia-ultrassom-novo-ou-usado.html", "privacidade.html"].map((p) => `  <url><loc>${site}${p}</loc></url>`),
   ...aparelhos.filter((a) => !a.exemplo).map((a) =>
     `  <url><loc>${esc(metaAparelho(a, site).url)}</loc>${a.criado_em ? `<lastmod>${a.criado_em.slice(0, 10)}</lastmod>` : ""}</url>`),
 ];

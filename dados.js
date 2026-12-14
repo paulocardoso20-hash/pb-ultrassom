@@ -68,6 +68,57 @@ const APARELHOS = [
     descricao: "Portátil leve, ideal para atendimento domiciliar e veterinário." },
 ];
 
+/* Aba Defeitos. servico = serviço já escolhido no agendamento ("Manutenção corretiva" ou "Conserto de transdutores") */
+const DEFEITOS = [
+  { grupo: "Imagem", itens: [
+    { nome: "Faixas escuras verticais na imagem", servico: "Conserto de transdutores",
+      causa: "Elementos do transdutor que pararam de funcionar ou fio partido no cabo.",
+      conferir: "Troque de transdutor. Se as faixas sumirem, o problema está no que você tirou." },
+    { nome: "Chuvisco ou interferência", servico: "Manutenção corretiva",
+      causa: "Ruído da rede elétrica, aterramento ruim ou blindagem do cabo danificada.",
+      conferir: "Ligue em outra tomada, longe de outros equipamentos, e veja se melhora." },
+    { nome: "Imagem fraca ou escura", servico: "Manutenção corretiva",
+      causa: "Transdutor desgastado ou falha nas placas que enviam e recebem o sinal.",
+      conferir: "Confira o ganho, a predefinição do exame e a quantidade de gel. Teste outro transdutor." },
+    { nome: "Monitor apagado, piscando ou com manchas", servico: "Manutenção corretiva",
+      causa: "Defeito no monitor, na iluminação da tela ou no cabo de vídeo.",
+      conferir: "Veja o brilho e se as luzes do painel acendem. Se acendem, o defeito tende a ser só no monitor." },
+  ] },
+  { grupo: "Transdutor", itens: [
+    { nome: "Lente rachada, descolando ou com bolhas", servico: "Conserto de transdutores",
+      causa: "Queda, desgaste ou produto de limpeza inadequado.",
+      conferir: "Pare de usar este transdutor: a rachadura deixa entrar gel e traz risco ao paciente." },
+    { nome: "Cabo com a capa rompida", servico: "Conserto de transdutores",
+      causa: "Cabo dobrado, esticado ou prensado pelas rodas do aparelho.",
+      conferir: "Pare de usar e não cubra com fita: há risco de choque." },
+    { nome: "Imagem some ao mexer no cabo", servico: "Conserto de transdutores",
+      causa: "Fio partido por dentro do cabo ou mau contato no conector.",
+      conferir: "Com o aparelho desligado, encaixe o conector de novo e teste." },
+    { nome: "Aparelho não reconhece o transdutor", servico: "Conserto de transdutores",
+      causa: "Conector sujo, pino torto ou defeito na entrada do aparelho.",
+      conferir: "Com o aparelho desligado, olhe os pinos e teste em outra entrada." },
+  ] },
+  { grupo: "Energia", itens: [
+    { nome: "Não liga", servico: "Manutenção corretiva",
+      causa: "Fonte de alimentação, fusível, bateria ou falta de energia na tomada.",
+      conferir: "Teste a tomada com outro equipamento e veja a chave geral atrás do aparelho." },
+    { nome: "Desliga sozinho ou esquenta demais", servico: "Manutenção corretiva",
+      causa: "Filtro de ar entupido, ventilador parado ou fonte com defeito.",
+      conferir: "Afaste o aparelho da parede e veja se os filtros estão com poeira." },
+  ] },
+  { grupo: "Sistema e comandos", itens: [
+    { nome: "Trava ou mostra mensagem de erro", servico: "Manutenção corretiva",
+      causa: "Falha no disco, na memória, em uma placa ou no programa.",
+      conferir: "Fotografe a mensagem antes de reiniciar. O código ajuda no diagnóstico." },
+    { nome: "Não salva, não imprime ou não envia exames", servico: "Manutenção corretiva",
+      causa: "Disco cheio, falha de rede ou configuração da impressora e do servidor de imagens.",
+      conferir: "Veja o espaço livre no disco e se o cabo de rede está conectado." },
+    { nome: "Teclas, botões ou trackball não respondem", servico: "Manutenção corretiva",
+      causa: "Gel e poeira acumulados ou desgaste dos contatos.",
+      conferir: "Limpe por fora com pano seco. Não aplique líquido direto no painel." },
+  ] },
+];
+
 /* Transdutores e peças */
 const PECAS = [
   { nome: "Transdutor convexo", uso: "Abdômen, obstetrícia", icone: "convexo" },

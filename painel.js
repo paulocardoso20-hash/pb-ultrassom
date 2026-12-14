@@ -432,7 +432,7 @@ async function entrarAgora() {
   if (ehClinica()) await conferirCadastro();
 
   const vis = {
-    os: ehEquipe(), minhasos: ehClinica() && !aguardandoTecnico(), anuncios: ehAdmin(),
+    os: ehEquipe(), pedidos: ehEquipe(), minhasos: ehClinica() && !aguardandoTecnico(), anuncios: ehAdmin(),
     meus: !ehAdmin() && !aguardandoTecnico(), cadastro: ehClinica() && !aguardandoTecnico(), usuarios: ehAdmin(), excluir: ehAdmin(),
   };
   $$(".pn-abas [data-aba]").forEach((b) => { b.hidden = !vis[b.dataset.aba]; });
@@ -449,9 +449,13 @@ async function entrarAgora() {
 
   const params = new URLSearchParams(location.search);
   const querAnunciar = params.get("anunciar");
+  // link que vai na mensagem do WhatsApp: abre direto o pedido com os anexos
+  const pedido = ehEquipe() && params.get("pedido");
+  if (pedido) { pedidoAberto = pedido; history.replaceState(null, "", location.pathname); }
   if (querAnunciar) history.replaceState(null, "", location.pathname);
   let inicial = ehEquipe() ? "os" : (cadastroOk ? "minhasos" : "cadastro");
   if (querAnunciar) inicial = ehAdmin() ? "anuncios" : (ehClinica() && !cadastroOk ? "cadastro" : "meus");
+  if (pedido) inicial = "pedidos";
   await abrirAba(inicial);
   if (querAnunciar && inicial !== "cadastro") abrirAnuncio(null);
 }
@@ -477,11 +481,101 @@ async function abrirAba(aba) {
   $(`.pn-abas [data-aba="${aba}"]`)?.setAttribute("aria-current", "page");
   $$(".pn-aba").forEach((d) => { d.hidden = d.id !== "aba-" + aba; });
   if (aba === "os") await carregarOS();
+  if (aba === "pedidos") await carregarPedidos();
   if (aba === "minhasos") await carregarMinhasOS();
   if (aba === "anuncios" || aba === "meus") await carregarAnuncios(aba);
   if (aba === "cadastro") await carregarCadastro();
   if (aba === "usuarios") await carregarUsuarios();
   if (aba === "excluir") await carregarExcluir();
+}
+
+/* ============ Pedidos de visita feitos no site (ADM e técnicos) ============ */
+let pedidos = [];
+let pedidoAberto = null;   // id vindo do link do WhatsApp
+const SITUACOES = { novo: "Novo", confirmado: "Confirmado", atendido: "Atendido", cancelado: "Cancelado" };
+const ehVideo = (c) => /\.(mp4|m4v|mov|webm|3gp)$/i.test(c);
+
+async function carregarPedidos() {
+  $("#listaPedidos").innerHTML = `<li class="pn-vazio">Carregando…</li>`;
+  const { data, error } = await sb.from("agendamentos").select("*").order("criado_em", { ascending: false }).limit(300);
+  if (error) { $("#listaPedidos").innerHTML = `<li class="pn-vazio">${esc(traduzErro(error))}</li>`; return; }
+  pedidos = data || [];
+  if (pedidoAberto) $("#pdFiltro").value = "";
+  renderPedidos();
+  const li = pedidoAberto && $(`#listaPedidos [data-pedido="${CSS.escape(pedidoAberto)}"]`);
+  pedidoAberto = null;
+  if (li) { li.scrollIntoView({ block: "start" }); const b = $("[data-anexos]", li); if (b) await mostrarAnexos(b); }
+}
+
+function renderPedidos() {
+  const filtro = $("#pdFiltro").value;
+  const itens = pedidos.filter((p) => !filtro || p.situacao === filtro);
+  $("#listaPedidos").innerHTML = itens.length ? itens.map((p) => {
+    const n = p.anexos?.length || 0;
+    const ola = `Olá, ${p.nome}! Aqui é da ${EMPRESA.nome}, sobre o seu pedido de visita técnica (${p.marca} ${p.modelo || ""}).`;
+    return `<li class="pn-ped" data-pedido="${esc(p.id)}">
+      <div class="pn-ped-cab"><h2>${esc(p.marca)} ${esc(p.modelo || "")}</h2>
+        ${p.urgente ? `<span class="pn-tag pn-tag-novo">Urgente</span>` : ""}
+        <span class="pn-ped-data">Pedido em ${new Date(p.criado_em).toLocaleDateString("pt-BR")}</span></div>
+      <p><b>${esc(p.servico)}</b>${p.descricao ? `: ${esc(p.descricao)}` : ""}</p>
+      <p>${esc(p.nome)}${p.local ? ` (${esc(p.local)})` : ""} · ${esc(p.telefone)}<br>
+        ${esc([p.rua + ", " + p.numero, p.complemento, p.bairro, `${p.cidade}/${p.uf}`].filter(Boolean).join(" · "))}<br>
+        Prefere ${dataBR(p.data_preferida)}, ${esc(p.periodo.toLowerCase())}</p>
+      <div class="pn-ped-acoes">
+        <label>Situação <select data-situacao>${Object.entries(SITUACOES).map(([v, t]) => `<option value="${v}"${v === p.situacao ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <a class="btn btn-sec" target="_blank" rel="noopener" href="${esc(waPara(p.telefone, ola))}">Responder no WhatsApp</a>
+        ${n ? `<button class="btn btn-pri" type="button" data-anexos>Ver ${n} anexo${n > 1 ? "s" : ""}</button>` : ""}
+      </div>
+      <div class="pn-ped-anexos" hidden></div></li>`;
+  }).join("") : `<li class="pn-vazio">${pedidos.length ? "Nenhum pedido nesta situação." : "Nenhum pedido feito pelo site ainda."}</li>`;
+}
+
+async function mostrarAnexos(botao) {
+  const li = botao.closest("[data-pedido]");
+  const p = pedidos.find((x) => x.id === li.dataset.pedido);
+  ocupado(botao, true, "Abrindo…");
+  const { data, error } = await sb.storage.from("chamados").createSignedUrls(p.anexos, 3600);
+  ocupado(botao, false);
+  if (error) return toast(traduzErro(error));
+  const area = $(".pn-ped-anexos", li);
+  area.innerHTML = data.map((a, i) => !a.signedUrl ? `<p>Anexo ${i + 1}: arquivo não encontrado.</p>`
+    : ehVideo(p.anexos[i]) ? `<figure><video controls preload="metadata" src="${esc(a.signedUrl)}"></video><figcaption><a href="${esc(a.signedUrl)}" target="_blank" rel="noopener">Abrir vídeo ${i + 1}</a></figcaption></figure>`
+    : `<figure><a href="${esc(a.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(a.signedUrl)}" alt="Foto ${i + 1} enviada pelo cliente"></a></figure>`).join("")
+    + `<button class="btn pn-perigo" type="button" data-apagar-anexos>Apagar anexos</button>`;
+  area.hidden = false;
+  botao.hidden = true;
+}
+
+function iniciarPedidos() {
+  $("#pdFiltro").addEventListener("change", renderPedidos);
+  const lista = $("#listaPedidos");
+  lista.addEventListener("change", async (e) => {
+    const sel = e.target.closest("[data-situacao]");
+    if (!sel) return;
+    const p = pedidos.find((x) => x.id === sel.closest("[data-pedido]").dataset.pedido);
+    sel.disabled = true;
+    const { error } = await sb.from("agendamentos").update({ situacao: sel.value }).eq("id", p.id);
+    sel.disabled = false;
+    if (error) { sel.value = p.situacao; return toast(traduzErro(error)); }
+    p.situacao = sel.value;
+    toast(`Pedido de ${p.nome}: ${SITUACOES[p.situacao].toLowerCase()}.`);
+    renderPedidos();
+  });
+  lista.addEventListener("click", async (e) => {
+    const ver = e.target.closest("[data-anexos]");
+    if (ver) return mostrarAnexos(ver);
+    const ap = e.target.closest("[data-apagar-anexos]");
+    if (!ap) return;
+    const p = pedidos.find((x) => x.id === ap.closest("[data-pedido]").dataset.pedido);
+    if (!confirm(`Apagar ${p.anexos.length} anexo(s) do pedido de ${p.nome}? Isso não pode ser desfeito.`)) return;
+    ocupado(ap, true, "Apagando…");
+    const { error } = await sb.storage.from("chamados").remove(p.anexos);
+    const r = error ? { error } : await sb.from("agendamentos").update({ anexos: [] }).eq("id", p.id);
+    if (r.error) { ocupado(ap, false); return toast(traduzErro(r.error)); }
+    p.anexos = [];
+    toast("Anexos apagados.");
+    renderPedidos();
+  });
 }
 
 /* ============ Ordens de serviço (ADM e técnicos) ============ */
@@ -1220,6 +1314,7 @@ async function iniciar() {
   sb = window.supabase.createClient(SUPABASE.url, SUPABASE.chave);
   iniciarLogin();
   iniciarOS();
+  iniciarPedidos();
   iniciarExcluir();
   iniciarMinhasOS();
   iniciarCadastro();
