@@ -9,11 +9,11 @@
   <meta name="description" content="Assistência técnica especializada em aparelhos de ultrassom (ecógrafos): manutenção corretiva e preventiva, conserto de transdutores, contratos de manutenção e venda de aparelhos novos e usados.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+  <link rel="stylesheet" href="estilo.css?v=3">
   <script src="dados.js" defer></script>
   <script src="campos.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -51,10 +51,9 @@
 
       <nav id="menu" popover aria-label="Principal">
         <ul>
-          <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#aparelhos">Aparelhos</a></li>
-          <li><a href="#pecas">Transdutores e peças</a></li>
+          <li><a href="#pecas">Transdutores</a></li>
           <li><a href="#contratos">Contratos</a></li>
           <li><a href="#os">Consultar OS</a></li>
           <li><a href="#contato">Contato</a></li>
@@ -71,58 +70,102 @@
       <div class="hero">
         <div class="wrap hero-in">
           <div class="hero-txt">
-            <p class="selo"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Atendimento em todo RS e SC</p>
-            <h1 id="t-ini">Assistência técnica e venda de <em>ultrassom</em></h1>
-            <p class="lead">Manutenção, conserto de transdutores e aparelhos novos e usados revisados. Seu equipamento funcionando, sem parar a clínica.</p>
+            <h1 id="t-ini">Quando o ultrassom falha, a gente conserta.</h1>
+            <p class="lead">Assistência técnica de aparelhos e transdutores em todo o Rio Grande do Sul e Santa Catarina. Também vendemos ultrassons novos e usados revisados.</p>
             <div class="acoes">
               <a class="btn btn-pri btn-lg" href="#agendar">Agendar visita técnica</a>
-              <a class="btn btn-claro btn-lg" href="#aparelhos">Ver aparelhos</a>
+              <a class="btn btn-claro btn-lg" data-wa href="#"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Chamar no WhatsApp</a>
             </div>
             <ul class="hero-conf" aria-label="Por que a P&amp;B">
               <li><b>5 anos</b> de experiência</li>
               <li>Especialistas em <b>GE, Canon e Toshiba</b></li>
-              <li><b>90 dias</b> de garantia</li>
+              <li><b>90 dias</b> de garantia no serviço</li>
             </ul>
           </div>
-          <figure class="hero-foto">
-            <img src="img/capa-exame.webp" width="1000" height="731" alt="Exame de ultrassom obstétrico em gestante" fetchpriority="high">
-            <figcaption class="hero-selo">
-              <img src="img/logo.webp" width="44" height="44" alt="">
-              <span><b data-empresa="nome">P&amp;B Ultrassom</b><small data-empresa="slogan">Soluções Inteligentes</small></span>
-            </figcaption>
+          <figure class="tela" id="tela">
+            <div class="tela-img">
+              <img src="img/tela-reparo.webp" width="1000" height="800" alt="Imagem de ultrassom limpa, sem falhas" fetchpriority="high" draggable="false">
+              <img class="tela-ruim" src="img/tela-defeito.webp" width="1000" height="800" alt="A mesma imagem com faixas escuras causadas por defeito no transdutor" draggable="false">
+              <span class="tela-lado esq" aria-hidden="true">Com defeito</span>
+              <span class="tela-lado dir" aria-hidden="true">Depois do reparo</span>
+              <span class="tela-linha" aria-hidden="true"></span>
+              <input type="range" id="telaPos" min="0" max="100" value="50" aria-label="Comparar a imagem com defeito e depois do reparo">
+            </div>
+            <figcaption>Arraste para comparar. As faixas escuras aparecem quando elementos do transdutor param de funcionar. Imagem simulada.</figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="wrap">
-        <h2 class="atalhos-tit">O que você precisa?</h2>
-        <nav class="atalhos" aria-label="Áreas do site">
-          <a class="atalho at-dest" href="#agendar"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><b>Agendar visita técnica</b><small>Em todo RS e SC</small></a>
-          <a class="atalho" href="#aparelhos"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><b>Comprar aparelho</b><small>Novos e usados revisados</small></a>
-          <button class="atalho" type="button" data-anunciar><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><b>Vender meu aparelho</b><small>Anuncie no nosso site</small></button>
-          <a class="atalho" href="#pecas"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><b>Transdutores e peças</b><small>Conserto e venda</small></a>
-          <a class="atalho" href="#contratos"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg><b>Contratos de manutenção</b><small>Para clínicas e hospitais</small></a>
-          <a class="atalho" href="#os"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><b>Consultar meu reparo</b><small>Status da ordem de serviço</small></a>
-          <a class="atalho" href="#servicos"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><b>Nossos serviços</b><small>O que fazemos</small></a>
-          <a class="atalho at-wa" data-wa href="#"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b>Falar no WhatsApp</b><small>Resposta rápida</small></a>
-        </nav>
-      </div>
+      <section class="bloco" aria-labelledby="t-sint">
+        <div class="wrap sintomas">
+          <div class="sintomas-txt">
+            <h2 id="t-sint">O que está acontecendo com o aparelho?</h2>
+            <p>Escolha o problema e o pedido de visita já abre com o serviço certo. Se não souber dizer, mande uma foto da tela no WhatsApp.</p>
+            <a class="btn btn-sec" data-wa data-tipo="foto do problema" href="#">Mandar foto do problema</a>
+          </div>
+          <ul class="sint-lista">
+            <li><a href="#agendar" data-agendar="Conserto de transdutores" data-desc="Faixas escuras na imagem."><b>Faixas escuras na imagem</b><span>Pode ser o transdutor</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#agendar" data-agendar="Manutenção corretiva" data-desc="O aparelho não liga ou desliga sozinho."><b>Não liga ou desliga sozinho</b><span>Diagnóstico e reparo do aparelho</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#agendar" data-agendar="Manutenção corretiva" data-desc="O aparelho trava ou mostra mensagem de erro."><b>Trava ou mostra mensagem de erro</b><span>Diagnóstico e reparo do sistema</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#agendar" data-agendar="Conserto de transdutores" data-desc="Lente rachada ou cabo do transdutor danificado."><b>Lente rachada ou cabo machucado</b><span>Troca de lente, cabo e conector</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#agendar" data-agendar="Calibração e laudo"><b>Preciso de laudo técnico</b><span>Para auditoria, ANVISA e convênios</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#agendar" data-agendar="Instalação e mudança"><b>Vou mudar o aparelho de lugar</b><span>Desmontagem, transporte e reinstalação</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-vit">
+        <div class="wrap">
+          <div class="bloco-cab">
+            <h2 id="t-vit">Aparelhos à venda</h2>
+            <a href="#aparelhos">Ver todos os aparelhos</a>
+          </div>
+          <ul class="grade-ap" id="listaInicio"></ul>
+        </div>
+      </section>
+
+      <section class="bloco conserto" aria-labelledby="t-como">
+        <div class="wrap conserto-in">
+          <img src="img/capa-exame.webp" width="1000" height="731" loading="lazy" alt="Exame de ultrassom obstétrico em gestante">
+          <div>
+            <h2 id="t-como">Do chamado ao conserto</h2>
+            <ol class="passos">
+              <li><strong>Você chama</strong> no WhatsApp ou agenda a visita pelo site.</li>
+              <li><strong>Fazemos o diagnóstico</strong> em até 15 dias.</li>
+              <li><strong>Você aprova o orçamento</strong> antes de qualquer serviço.</li>
+              <li><strong>Entregamos funcionando</strong>, com 90 dias de garantia.</li>
+            </ol>
+            <a class="btn btn-sec" href="#os">Consultar meu reparo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco" aria-labelledby="t-mais">
+        <div class="wrap">
+          <h2 id="t-mais">Também fazemos</h2>
+          <div class="caminhos">
+            <div><h3>Transdutores e peças</h3><p>Conserto e venda de transdutores, placas, fontes e baterias.</p><a class="elo" href="#pecas">Ver transdutores e peças</a></div>
+            <div><h3>Contrato de manutenção</h3><p>Visitas preventivas programadas para clínicas e hospitais.</p><a class="elo" href="#contratos">Comparar os planos</a></div>
+            <div><h3>Venda do seu aparelho</h3><p>Anuncie de graça na nossa vitrine, com vistoria técnica opcional.</p><button class="elo" type="button" data-anunciar>Anunciar meu aparelho</button></div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- SERVIÇOS -->
     <section class="view sec" id="servicos" aria-labelledby="t-serv" hidden>
       <div class="wrap">
         <header class="sec-cab">
-          <p class="sobre">O que fazemos</p>
           <h2 id="t-serv">Serviços técnicos em ultrassom</h2>
+          <p>Na clínica ou na nossa bancada, para aparelhos fixos e portáteis.</p>
         </header>
-        <ul class="grade-serv">
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><h3>Manutenção corretiva</h3><p>Diagnóstico e reparo de aparelhos que não ligam, travam, perdem imagem ou apresentam erros de sistema.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção corretiva" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Manutenção corretiva" href="#agendar">Agendar visita</a></div></li>
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Manutenção preventiva</h3><p>Limpeza, testes de segurança elétrica, verificação de imagem e relatório para vigilância sanitária.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção preventiva" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Manutenção preventiva" href="#agendar">Agendar visita</a></div></li>
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><h3>Conserto de transdutores</h3><p>Troca de lente acústica, cabos e conectores, recuperação de elementos e teste de cristais.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Conserto de transdutores" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Conserto de transdutores" href="#agendar">Agendar visita</a></div></li>
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><h3>Calibração e laudo</h3><p>Laudo técnico com testes em phantom para auditorias, ANVISA e convênios.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Calibração e laudo" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Calibração e laudo" href="#agendar">Agendar visita</a></div></li>
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>Instalação e mudança</h3><p>Desmontagem, transporte seguro e reinstalação do equipamento na nova sala ou unidade.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Instalação e mudança" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Instalação e mudança" href="#agendar">Agendar visita</a></div></li>
-          <li class="cartao serv"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><h3>Treinamento</h3><p>Treinamento de operação para médicos e técnicos após compra ou atualização de software.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Treinamento" href="#">Pedir orçamento <span aria-hidden="true">→</span></a><a class="serv-ag" data-agendar="Treinamento" href="#agendar">Agendar visita</a></div></li>
+        <ul class="lista-serv">
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg><h3>Manutenção corretiva</h3><p>Diagnóstico e reparo de aparelhos que não ligam, travam, perdem imagem ou apresentam erros de sistema.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção corretiva" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Manutenção corretiva" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Manutenção preventiva</h3><p>Limpeza, testes de segurança elétrica, verificação de imagem e relatório para vigilância sanitária.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Manutenção preventiva" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Manutenção preventiva" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-probe"/></svg><h3>Conserto de transdutores</h3><p>Troca de lente acústica, cabos e conectores, recuperação de elementos e teste de cristais.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Conserto de transdutores" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Conserto de transdutores" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><h3>Calibração e laudo</h3><p>Laudo técnico com testes em phantom para auditorias, ANVISA e convênios.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Calibração e laudo" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Calibração e laudo" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><h3>Instalação e mudança</h3><p>Desmontagem, transporte seguro e reinstalação do equipamento na nova sala ou unidade.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Instalação e mudança" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Instalação e mudança" href="#agendar">Agendar visita</a></div></li>
+          <li class="serv"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><h3>Treinamento</h3><p>Treinamento de operação para médicos e técnicos após compra ou atualização de software.</p><div class="serv-acoes"><a class="serv-orc" data-servico="Treinamento" href="#">Pedir orçamento</a><a class="serv-ag" data-agendar="Treinamento" href="#agendar">Agendar visita</a></div></li>
         </ul>
         <div class="como">
           <h3 class="como-tit">Como funciona</h3>
@@ -132,15 +175,8 @@
             <li><strong>Orçamento</strong> aprovado por você antes de qualquer serviço.</li>
             <li><strong>Serviço feito</strong> com 90 dias de garantia.</li>
           </ol>
-          <ul class="selos">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>90 dias de garantia</b> nos serviços</span></li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-wave"/></svg><span><b>Diagnóstico em até 15 dias</b></span></li>
-          </ul>
         </div>
-        <div class="marcas">
-          <span>Marcas atendidas:</span>
-          <ul><li>GE</li><li>Philips</li><li>Samsung</li><li>Mindray</li><li>Canon/Toshiba</li><li>Esaote</li><li>SonoScape</li><li>Siemens</li><li>Chison</li></ul>
-        </div>
+        <p class="marcas">Marcas atendidas: <b>GE, Philips, Samsung, Mindray, Canon/Toshiba, Esaote, SonoScape, Siemens e Chison</b>.</p>
         <div class="acoes"><a class="btn btn-pri btn-lg" href="#agendar">Agendar visita técnica</a></div>
       </div>
     </section>
@@ -149,7 +185,6 @@
     <section class="view sec sec-destaque" id="agendar" hidden aria-labelledby="t-ag">
       <div class="wrap ag">
         <div class="ag-txt">
-          <p class="sobre">Agendamento</p>
           <h2 id="t-ag">Agende uma visita técnica</h2>
           <p>Preencha os dados do aparelho e escolha a melhor data. A solicitação chega direto no nosso WhatsApp e confirmamos o horário em até 24h úteis.</p>
           <ol class="passos">
@@ -306,13 +341,12 @@
       <div class="wrap">
         <header class="sec-cab cab-linha">
           <div>
-            <p class="sobre">Vitrine</p>
             <h2 id="t-ap">Aparelhos de ultrassom novos e usados</h2>
             <p>Aparelhos nossos, revisados em bancada, e anúncios de clientes com vistoria técnica opcional.</p>
           </div>
           <div class="anunciar-box">
-            <button class="btn btn-sec" type="button" id="abrirAnunciar">+ Anunciar meu aparelho</button>
-            <small>grátis · passa por aprovação</small>
+            <button class="btn btn-sec" type="button" id="abrirAnunciar">Anunciar meu aparelho</button>
+            <small>Grátis, com aprovação da P&amp;B</small>
           </div>
         </header>
 
@@ -344,13 +378,14 @@
     <section class="view sec sec-suave" id="pecas" hidden aria-labelledby="t-pc">
       <div class="wrap">
         <header class="sec-cab">
-          <p class="sobre">Transdutores e peças</p>
           <h2 id="t-pc">Conserto e venda de transdutores</h2>
           <p>O transdutor é a peça que mais sofre no dia a dia. Consertamos ou fornecemos um novo/recondicionado, com teste de elementos antes da entrega.</p>
         </header>
-        <ul class="grade-pc" id="listaPecas"></ul>
+        <div class="pecas-in">
+          <ul class="grade-pc" id="listaPecas"></ul>
+          <img class="pecas-foto" src="img/transdutor-uso.webp" width="800" height="1120" loading="lazy" alt="Transdutor de ultrassom em uso durante exame">
+        </div>
         <div class="faixa">
-          <img class="faixa-foto" src="img/transdutor-uso.webp" width="320" height="240" loading="lazy" alt="Transdutor de ultrassom em uso durante exame">
           <div class="faixa-txt">
             <h3>Sinais de que o transdutor precisa de reparo</h3>
             <ul class="sinais">
@@ -365,6 +400,7 @@
             </ul>
             <a class="btn btn-pri btn-lg" id="btnPeca" href="#">Pedir orçamento de transdutor</a>
           </div>
+          <img src="img/tela-defeito.webp" width="1000" height="800" loading="lazy" alt="Imagem simulada de ultrassom com faixas escuras causadas por defeito no transdutor">
         </div>
       </div>
     </section>
@@ -372,16 +408,14 @@
     <!-- CONTRATOS -->
     <section class="view sec" id="contratos" hidden aria-labelledby="t-ct">
       <div class="wrap">
-        <header class="sec-cab centro">
-          <p class="sobre">Contratos de manutenção</p>
-          <h2 id="t-ct">Previsibilidade para quem não pode parar</h2>
-          <p>Visitas preventivas programadas, prioridade no atendimento e desconto em peças.</p>
+        <header class="sec-cab">
+          <h2 id="t-ct">Contratos de manutenção</h2>
+          <p>Para clínicas e hospitais que não podem parar: visitas preventivas programadas, prioridade no atendimento e desconto em peças.</p>
         </header>
         <ul class="planos">
           <li class="cartao plano">
             <h3>Essencial</h3>
             <p class="p-para">Consultórios com 1 aparelho</p>
-            <p class="p-preco">Sob consulta</p>
             <ul><li>2 preventivas por ano</li><li>Atendimento corretivo em até 72h</li><li>10% de desconto em peças</li><li>Relatório técnico por visita</li></ul>
             <button class="btn btn-sec btn-cheio" data-plano="Essencial">Quero este plano</button>
           </li>
@@ -389,18 +423,17 @@
             <span class="fita">Mais escolhido</span>
             <h3>Clínica</h3>
             <p class="p-para">Clínicas com 2 a 5 aparelhos</p>
-            <p class="p-preco">Sob consulta</p>
             <ul><li>4 preventivas por ano</li><li>Atendimento corretivo em até 24h</li><li>20% de desconto em peças</li><li>Aparelho reserva em reparos longos</li><li>Laudo anual para vigilância sanitária</li></ul>
             <button class="btn btn-pri btn-cheio" data-plano="Clínica">Quero este plano</button>
           </li>
           <li class="cartao plano">
             <h3>Hospitalar</h3>
             <p class="p-para">Hospitais e redes</p>
-            <p class="p-preco">Sob consulta</p>
             <ul><li>Preventivas mensais</li><li>Plantão para urgências</li><li>Peças inclusas (conforme contrato)</li><li>Gestão do parque de equipamentos</li><li>Treinamento periódico das equipes</li></ul>
             <button class="btn btn-sec btn-cheio" data-plano="Hospitalar">Quero este plano</button>
           </li>
         </ul>
+        <p class="planos-nota">O valor depende da quantidade de aparelhos. Não sabe qual plano escolher? <a data-wa data-tipo="dúvida sobre contrato" href="#">Pergunte no WhatsApp</a>.</p>
       </div>
     </section>
 
@@ -408,7 +441,6 @@
     <section class="view sec sec-suave" id="os" hidden aria-labelledby="t-os">
       <div class="wrap os">
         <div>
-          <p class="sobre">Acompanhe seu reparo</p>
           <h2 id="t-os">Consultar ordem de serviço</h2>
           <p>Digite o número da OS que está no seu comprovante e os 4 últimos dígitos do telefone cadastrado.</p>
           <form id="formOS" class="os-form">
@@ -447,8 +479,7 @@
     <section class="view sec" id="contato" hidden aria-labelledby="t-co">
       <div class="wrap contato">
         <div>
-          <p class="sobre">Fale com a gente</p>
-          <h2 id="t-co">Atendimento técnico e comercial</h2>
+          <h2 id="t-co">Fale com a P&amp;B</h2>
           <ul class="info">
             <li><span>WhatsApp</span><a data-empresa="telefone" data-wa href="#">(51) 99336-0910</a></li>
             <li><span>E-mail</span><a data-empresa="email" data-mail href="#">paulocardoso20@gmail.com</a></li>
@@ -510,9 +541,6 @@
   <a class="wa-flutua" data-wa href="#" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9.9 3.9.8a3.3 3.3 0 0 0 2.2-1.6 2.7 2.7 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4Z"/></svg>
   </a>
-
-  <!-- Detalhe do aparelho -->
-
 
   <div class="sr" id="avisos" aria-live="assertive"></div>
 </body>

@@ -120,10 +120,6 @@ function aplicarEmpresa() {
 function iniciarAreas() {
   const views = $$(".view");
   const tituloBase = `${EMPRESA.nome} — Assistência técnica e venda de ultrassom`;
-  // link "Início" no topo de cada área
-  views.filter((v) => v.id !== "inicio").forEach((v) => {
-    v.querySelector(".wrap").insertAdjacentHTML("afterbegin", `<a class="voltar" href="#inicio">← Início</a>`);
-  });
 
   function mostrar() {
     const id = decodeURIComponent(location.hash.slice(1)) || "inicio";
@@ -285,7 +281,11 @@ function iniciarAgenda() {
   // vindo de um serviço da página de serviços: já deixa o serviço escolhido
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-agendar]");
-    if (a) $("#ag-serv").value = a.dataset.agendar;
+    if (!a) return;
+    $("#ag-serv").value = a.dataset.agendar;
+    // vindo de um problema da página inicial: já descreve, sem apagar o que a pessoa escreveu
+    const desc = $("#ag-desc");
+    if (!desc.value || desc.value === desc.dataset.auto) desc.value = desc.dataset.auto = a.dataset.desc || "";
   });
   mascaraTelefone($("#ag-tel"));
 
@@ -426,6 +426,33 @@ async function iniciarVitrine() {
   }
   [...new Set(aparelhos.map((a) => a.marca))].sort().forEach((m) => selMarca.add(new Option(m, m)));
   render();
+  // página inicial: três aparelhos da própria P&B (anúncios de clínicas só entram se faltar)
+  const destaque = [...aparelhos].sort((a, b) => (a.origem === "cliente") - (b.origem === "cliente")).slice(0, 3);
+  $("#listaInicio").innerHTML = destaque.map(cartaoAparelho).join("");
+  $("#listaInicio").closest(".bloco").hidden = !destaque.length;
+}
+
+/* ============ Tela da capa: com defeito × depois do reparo ============ */
+function iniciarTela() {
+  const tela = $("#tela"), pos = $("#telaPos");
+  const aplicar = (v) => {
+    tela.style.setProperty("--pos", `${v}%`);
+    pos.setAttribute("aria-valuetext", `${Math.round(v)}% com defeito, ${Math.round(100 - v)}% depois do reparo`);
+  };
+  let mexeu = false;
+  pos.addEventListener("input", () => { mexeu = true; aplicar(+pos.value); });
+  aplicar(50);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // uma passada ao abrir, para mostrar que a imagem se compara
+  let t0;
+  const passo = (t) => {
+    t0 ??= t;
+    const p = Math.min(1, (t - t0) / 1400);
+    if (mexeu) return;
+    aplicar(92 - 42 * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
 }
 
 /* ============ Anunciar aparelho ============ */
@@ -439,8 +466,8 @@ function iniciarAnuncio() {
 
 /* ============ Peças e planos ============ */
 function iniciarPecas() {
-  $("#listaPecas").innerHTML = PECAS.map((p) => `<li class="cartao pc">${svgPeca(p.icone)}<div class="pc-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.uso)}</p>
-    <a class="pc-orc" data-tipo="orçamento de transdutor" target="_blank" rel="noopener" href="${esc(linkWA(`Olá! Gostaria de um orçamento de ${p.nome.toLowerCase()} (conserto ou venda). Marca e modelo do aparelho: `))}">Pedir orçamento <span aria-hidden="true">→</span></a></div></li>`).join("");
+  $("#listaPecas").innerHTML = PECAS.map((p) => `<li class="pc">${svgPeca(p.icone)}<div class="pc-txt"><h3>${esc(p.nome)}</h3><p>${esc(p.uso)}</p>
+    <a class="pc-orc" data-tipo="orçamento de transdutor" target="_blank" rel="noopener" href="${esc(linkWA(`Olá! Gostaria de um orçamento de ${p.nome.toLowerCase()} (conserto ou venda). Marca e modelo do aparelho: `))}">Pedir orçamento</a></div></li>`).join("");
   const b = $("#btnPeca");
   b.href = linkWA("Olá! Gostaria de um orçamento de conserto/venda de transdutor. Marca e modelo do aparelho: ");
   b.target = "_blank"; b.rel = "noopener"; b.dataset.tipo = "orçamento de transdutor";
@@ -513,6 +540,7 @@ function iniciarOS() {
 /* ============ Início ============ */
 aplicarEmpresa();
 iniciarMenu();
+iniciarTela();
 iniciarAgenda();
 iniciarVitrine();
 iniciarAnuncio();
