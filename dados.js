@@ -5,9 +5,10 @@
 const EMPRESA = {
   nome: "P&B Ultrassom",
   slogan: "Soluções Inteligentes",
-  whatsapp: "5551993360910",           // DDI + DDD + número, só dígitos
-  telefone: "(51) 99336-0910",
-  email: "paulocardoso20@gmail.com",
+  whatsapp: "555192140413",           // DDI + DDD + número, só dígitos
+  telefone: "(51) 9214-0413",
+  email: "pbultrassom@gmail.com",
+  instagram: "https://www.instagram.com/pbultrassom/",
   cidade: "Todo o Rio Grande do Sul e Santa Catarina",
   horario: "Seg a Sex, 8h às 18h · Plantão para urgências",
   // Contador de acessos gratuito (goatcounter.com). Coloque aqui o código

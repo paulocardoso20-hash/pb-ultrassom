@@ -364,7 +364,7 @@ input:focus, select:focus, textarea:focus { background: var(--fundo); border-col
 .rod-links a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .rod-links a:hover { text-decoration: underline; }
 .rodape .mini { color: var(--tinta-2); margin-top: 18px; }
-.rod-contato { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 28px; margin: 22px 0 0; padding: 24px 0 0; border-top: 1px solid #26364a; list-style: none; }
+.rod-contato { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 28px; margin: 22px 0 0; padding: 24px 0 0; border-top: 1px solid #26364a; list-style: none; }
 .rod-contato li { display: flex; flex-direction: column; }
 .rod-contato span { font-size: .92rem; }
 .rod-contato a, .rod-contato b { font-weight: 500; overflow-wrap: anywhere; }
